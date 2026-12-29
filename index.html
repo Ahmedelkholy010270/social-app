@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مجتمعنا | منصة تواصل اجتماعي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- الهيدر -->
+  <header class="sticky top-0 z-10 bg-slate-900/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl font-bold text-sky-400">مجتمعنا</h1>
+      <div id="authSection" class="flex items-center gap-3">
+        <button id="loginBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition">
+          تسجيل الدخول بـ Google
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- صندوق نشر بوست جديد -->
+    <div id="postBox" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+      <textarea id="postInput" rows="3" placeholder="بماذا تفكر الآن؟"
+        class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 resize-none"></textarea>
+      <div class="flex justify-end mt-3">
+        <button id="publishBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
+          نشر
+        </button>
+      </div>
+    </div>
+
+    <!-- رسالة للزوار غير المسجلين -->
+    <div id="guestNotice" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-center text-slate-400 text-sm">
+      سجل دخولك بحساب Google لتتمكن من نشر المنشورات والتفاعل معها.
+    </div>
+
+    <!-- قائمة البوستات -->
+    <div id="postsFeed" class="space-y-4">
+      <p class="text-center text-slate-500 py-8">جاري تحميل المنشورات...</p>
+    </div>
+
+  </main>
+
+  <!-- ربط Firebase -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ⚠️ استبدل البيانات دي باللي نسختها من مشروعك في Firebase
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+
+    const authSection = document.getElementById("authSection");
+    const postBox = document.getElementById("postBox");
+    const guestNotice = document.getElementById("guestNotice");
+    const postInput = document.getElementById("postInput");
+    const publishBtn = document.getElementById("publishBtn");
+    const postsFeed = document.getElementById("postsFeed");
+
+    // مراقبة حالة تسجيل الدخول
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        postBox.classList.remove("hidden");
+        guestNotice.classList.add("hidden");
+        authSection.innerHTML = `
+          <div class="flex items-center gap-2">
+            <img src="${user.photoURL}" class="w-8 h-8 rounded-full border border-slate-700" alt="avatar" />
+            <span class="text-sm hidden sm:inline">${user.displayName}</span>
+            <button id="logoutBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg text-xs transition">خروج</button>
+          </div>
+        `;
+        document.getElementById("logoutBtn").onclick = () => signOut(auth);
+      } else {
+        postBox.classList.add("hidden");
+        guestNotice.classList.remove("hidden");
+        authSection.innerHTML = `
+          <button id="loginBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition">
+            تسجيل الدخول بـ Google
+          </button>
+        `;
+        document.getElementById("loginBtn").onclick = () => signInWithPopup(auth, provider);
+      }
+    });
+
+    // نشر بوست جديد
+    publishBtn.onclick = async () => {
+      const text = postInput.value.trim();
+      if (!text || !currentUser) return;
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = "جاري النشر...";
+
+      try {
+        await addDoc(collection(db, "posts"), {
+          text,
+          authorName: currentUser.displayName,
+          authorPhoto: currentUser.photoURL,
+          authorUid: currentUser.uid,
+          likes: [],
+          createdAt: serverTimestamp()
+        });
+        postInput.value = "";
+      } catch (err) {
+        alert("حصل خطأ في النشر: " + err.message);
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = "نشر";
+      }
+    };
+
+    // عرض البوستات لحظياً (Real-time)
+    const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+    onSnapshot(q, (snapshot) => {
+      if (snapshot.empty) {
+        postsFeed.innerHTML = `<p class="text-center text-slate-500 py-8">لا توجد منشورات بعد. كن أول من ينشر!</p>`;
+        return;
+      }
+
+      postsFeed.innerHTML = "";
+      snapshot.forEach((docSnap) => {
+        const post = docSnap.data();
+        const postId = docSnap.id;
+        const likes = post.likes || [];
+        const isLiked = currentUser && likes.includes(currentUser.uid);
+        const isOwner = currentUser && currentUser.uid === post.authorUid;
+
+        const card = document.createElement("div");
+        card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3";
+
+        const timeText = post.createdAt
+          ? new Date(post.createdAt.seconds * 1000).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" })
+          : "الآن";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="${post.authorPhoto}" class="w-10 h-10 rounded-full border border-slate-700" alt="avatar" />
+              <div>
+                <p class="font-semibold text-sm text-slate-100">${escapeHtml(post.authorName)}</p>
+                <p class="text-xs text-slate-500">${timeText}</p>
+              </div>
+            </div>
+            ${isOwner ? `<button data-delete="${postId}" class="text-xs text-rose-400 hover:text-rose-300">حذف</button>` : ""}
+          </div>
+          <p class="text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(post.text)}</p>
+          <div class="pt-2 border-t border-slate-800 flex items-center gap-4">
+            <button data-like="${postId}" class="flex items-center gap-1.5 text-sm ${isLiked ? "text-rose-500" : "text-slate-400 hover:text-rose-400"} transition">
+              <span>${isLiked ? "❤️" : "🤍"}</span>
+              <span>${likes.length}</span>
+            </button>
+          </div>
+        `;
+
+        // تفعيل زر اللايك
+        card.querySelector(`[data-like="${postId}"]`).onclick = async () => {
+          if (!currentUser) {
+            alert("سجل دخولك الأول عشان تعمل لايك.");
+            return;
+          }
+          const postRef = doc(db, "posts", postId);
+          await updateDoc(postRef, {
+            likes: isLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
+          });
+        };
+
+        // تفعيل زر الحذف لصاحب البوست فقط
+        const delBtn = card.querySelector(`[data-delete="${postId}"]`);
+        if (delBtn) {
+          delBtn.onclick = async () => {
+            if (confirm("متأكد إنك عايز تحذف المنشور؟")) {
+              await deleteDoc(doc(db, "posts", postId));
+            }
+          };
+        }
+
+        postsFeed.appendChild(card);
+      });
+    });
+
+    // حماية من ثغرات XSS
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
