@@ -1,57 +1,291 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>مجتمعنا | منصة تواصل اجتماعي</title>
+  <meta name="description" content="مجتمعنا - منصة تواصل اجتماعي لحظية للصور والقصص والرسائل الخاصة." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="مجتمعنا" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23f59e0b'/%3E%3Cstop offset='0.5' stop-color='%23ec4899'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M20 34c0-7.2 5.4-13 12-13s12 5.8 12 13-5.4 13-12 13c-2.2 0-4.2-.6-6-1.7L19 48l1.7-7.1C20.2 38.8 20 36.5 20 34z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='34' r='3.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            latin: ['Plus Jakarta Sans', 'Cairo', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #0b0b0d;
+      --surface-2: #16161a;
+      --surface-3: #222228;
+      --border: #26262b;
+      --text: #f5f5f7;
+      --muted: #9a9aa4;
+      --accent: #0ea5e9;
+    }
+    html.light {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f3f4f6;
+      --surface-3: #e5e7eb;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0284c7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .surface { background: var(--surface); border-color: var(--border); }
+    .surface-2 { background: var(--surface-2); border-color: var(--border); }
+    .surface-3 { background: var(--surface-3); }
+    .border-theme { border-color: var(--border); }
+    .text-muted { color: var(--muted); }
 
-  <!-- الهيدر -->
-  <header class="sticky top-0 z-10 bg-slate-900/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-      <h1 class="text-xl font-bold text-sky-400">مجتمعنا</h1>
-      <div id="authSection" class="flex items-center gap-3">
-        <button id="loginBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition">
-          تسجيل الدخول بـ Google
+    .brand-grad {
+      background: linear-gradient(45deg, #f59e0b, #ef4444, #ec4899, #8b5cf6);
+    }
+    .brand-text-grad {
+      background: linear-gradient(45deg, #fbbf24, #ec4899, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .story-ring {
+      background: linear-gradient(45deg, #f59e0b 0%, #ef4444 35%, #ec4899 70%, #8b5cf6 100%);
+      padding: 2.5px;
+    }
+    .story-ring-seen {
+      background: var(--border);
+      padding: 2px;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom sleek scrollbar on desktop */
+    @media (min-width: 1024px) {
+      ::-webkit-scrollbar { width: 7px; height: 7px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(140, 140, 150, 0.25); border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(140, 140, 150, 0.45); }
+    }
+
+    /* Double-tap heart burst animation */
+    @keyframes heartPop {
+      0% { transform: translate(-50%, -50%) scale(0.2) rotate(-12deg); opacity: 0; }
+      25% { transform: translate(-50%, -50%) scale(1.25) rotate(8deg); opacity: 1; }
+      55% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.5) translateY(-18px); opacity: 0; }
+    }
+    .heart-burst {
+      animation: heartPop 0.85s cubic-bezier(0.17, 0.89, 0.32, 1.49) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-anim { animation: modalIn 0.2s ease-out forwards; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 16px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-anim { animation: toastIn 0.22s ease-out forwards; }
+
+    @keyframes likeBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+    .like-bump { animation: likeBump 0.3s ease-out; }
+
+    .safe-pb { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .safe-pt { padding-top: env(safe-area-inset-top, 0px); }
+
+    /* Filters preview classes */
+    .filter-none { filter: none; }
+    .filter-classic { filter: contrast(1.12) saturate(1.18) brightness(1.03); }
+    .filter-bw { filter: grayscale(1) contrast(1.18); }
+    .filter-warm { filter: sepia(0.28) saturate(1.28) contrast(1.05) brightness(1.04); }
+    .filter-cool { filter: saturate(0.95) hue-rotate(12deg) contrast(1.08) brightness(1.02); }
+    .filter-drama { filter: contrast(1.35) saturate(0.88) brightness(0.92); }
+    .filter-cinema { filter: sepia(0.16) contrast(1.2) saturate(1.1) brightness(0.95); }
+
+    .nav-item-active {
+      font-weight: 800;
+      background: var(--surface-2);
+    }
+    .nav-item-active svg {
+      stroke-width: 2.6;
+    }
+    .card-bg-0 { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #3b0764 100%); }
+    .card-bg-1 { background: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%); }
+    .card-bg-2 { background: linear-gradient(135deg, #06b6d4 0%, #2563eb 55%, #4f46e5 100%); }
+    .card-bg-3 { background: linear-gradient(135deg, #10b981 0%, #059669 45%, #0f766e 100%); }
+    .card-bg-4 { background: linear-gradient(135deg, #f43f5e 0%, #be123c 55%, #4c0519 100%); }
+    .card-bg-5 { background: linear-gradient(135deg, #18181b 0%, #27272a 50%, #3f3f46 100%); }
+    .card-bg-6 { background: linear-gradient(135deg, #7c3aed 0%, #db2777 60%, #f97316 100%); }
+    .card-bg-7 { background: linear-gradient(135deg, #0ea5e9 0%, #22d3ee 50%, #34d399 100%); }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- Desktop Sidebar (Right side in RTL) -->
+  <aside id="desktopSidebar" class="hidden lg:flex fixed top-0 right-0 bottom-0 w-64 border-l border-theme surface flex-col justify-between p-4 z-30">
+    <div class="space-y-2">
+      <button data-action="nav" data-view="home" class="flex items-center gap-3 px-3 py-3 mb-4 w-full text-right rounded-2xl hover:opacity-90 transition">
+        <span class="w-9 h-9 rounded-xl brand-grad flex items-center justify-center shadow-lg shrink-0">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+        <span class="text-2xl font-extrabold tracking-tight brand-text-grad">مجتمعنا</span>
+      </button>
+
+      <nav class="space-y-1">
+        <button data-action="nav" data-view="home" data-nav="home" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>الرئيسية</span>
+        </button>
+
+        <button data-action="nav" data-view="explore" data-nav="explore" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>استكشف</span>
+        </button>
+
+        <button data-action="nav" data-view="messages" data-nav="messages" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>الرسائل</span>
+          </span>
+          <span id="msgBadgeDesktop" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button data-action="nav" data-view="notifications" data-nav="notifications" class="nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <span class="flex items-center gap-3.5">
+            <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>الإشعارات</span>
+          </span>
+          <span id="notifBadgeDesktop" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button data-action="open-create" class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>إنشاء منشور</span>
+        </button>
+
+        <button data-action="open-my-profile" data-nav="profile" class="nav-btn w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl hover:bg-zinc-500/10 transition text-[15px]">
+          <span id="sidebarAvatarWrap" class="w-6 h-6 rounded-full overflow-hidden border border-theme shrink-0 flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          </span>
+          <span>الملف الشخصي</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="space-y-2 border-t border-theme pt-3">
+      <button data-action="toggle-theme" class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl hover:bg-zinc-500/10 transition text-sm text-muted">
+        <svg class="w-5 h-5 theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span class="theme-label">الوضع الفاتح</span>
+      </button>
+      <div id="sidebarAuthArea"></div>
+    </div>
+  </aside>
+
+  <!-- Mobile / Tablet Sticky Header -->
+  <header class="lg:hidden sticky top-0 z-30 border-b border-theme backdrop-blur-xl safe-pt" style="background: color-mix(in srgb, var(--surface) 88%, transparent);">
+    <div class="px-4 h-14 flex items-center justify-between">
+      <button data-action="nav" data-view="home" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl brand-grad flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+        <span class="text-xl font-extrabold brand-text-grad">مجتمعنا</span>
+      </button>
+
+      <div class="flex items-center gap-1">
+        <button data-action="toggle-theme" class="p-2 rounded-xl hover:bg-zinc-500/10 transition" aria-label="تبديل المظهر">
+          <svg class="w-5 h-5 theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button data-action="nav" data-view="notifications" class="relative p-2 rounded-xl hover:bg-zinc-500/10 transition" aria-label="الإشعارات">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span id="notifBadgeMobile" class="hidden absolute top-1 left-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <button data-action="nav" data-view="messages" class="relative p-2 rounded-xl hover:bg-zinc-500/10 transition" aria-label="الرسائل">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span id="msgBadgeMobile" class="hidden absolute top-1 left-1 min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="max-w-2xl mx-auto px-4 py-6 space-y-6">
-
-    <!-- صندوق نشر بوست جديد -->
-    <div id="postBox" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
-      <textarea id="postInput" rows="3" placeholder="بماذا تفكر الآن؟"
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 resize-none"></textarea>
-      <div class="flex justify-end mt-3">
-        <button id="publishBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-5 py-2 rounded-xl text-sm font-semibold transition">
-          نشر
-        </button>
-      </div>
-    </div>
-
-    <!-- رسالة للزوار غير المسجلين -->
-    <div id="guestNotice" class="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-center text-slate-400 text-sm">
-      سجل دخولك بحساب Google لتتمكن من نشر المنشورات والتفاعل معها.
-    </div>
-
-    <!-- قائمة البوستات -->
-    <div id="postsFeed" class="space-y-4">
-      <p class="text-center text-slate-500 py-8">جاري تحميل المنشورات...</p>
-    </div>
-
+  <!-- Main Workspace -->
+  <main class="lg:mr-64 pb-20 lg:pb-8 min-h-screen">
+    <div id="appContainer" class="max-w-5xl mx-auto px-0 sm:px-4 pt-2 sm:pt-5"></div>
   </main>
 
-  <!-- ربط Firebase -->
+  <!-- Mobile / Tablet Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 border-t border-theme backdrop-blur-xl safe-pb" style="background: color-mix(in srgb, var(--surface) 92%, transparent);">
+    <div class="grid grid-cols-5 h-14 items-center">
+      <button data-action="nav" data-view="home" data-nav="home" class="nav-btn h-full flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      </button>
+      <button data-action="nav" data-view="explore" data-nav="explore" class="nav-btn h-full flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <button data-action="open-create" class="h-full flex items-center justify-center">
+        <span class="w-10 h-10 rounded-xl brand-grad text-white flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+      </button>
+      <button data-action="nav" data-view="messages" data-nav="messages" class="nav-btn relative h-full flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span id="msgBadgeBottom" class="hidden absolute top-2.5 left-6 w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+      </button>
+      <button data-action="open-my-profile" data-nav="profile" class="nav-btn h-full flex items-center justify-center">
+        <span id="bottomAvatarWrap" class="w-7 h-7 rounded-full overflow-hidden border border-theme flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal Root -->
+  <div id="modalRoot"></div>
+
+  <!-- Toast Root -->
+  <div id="toastRoot" class="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none flex flex-col gap-2 items-center w-max max-w-[92vw]"></div>
+
+  <!-- Main App Module -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp, doc, updateDoc, deleteDoc, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc,
+      onSnapshot, query, where, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+    // ========= Firebase Config (social-ceaa8) =========
     const firebaseConfig = {
       apiKey: "AIzaSyCIfMJ8h6gcyDq6RHPzu9BTc3UBOO8pghs",
       authDomain: "social-ceaa8.firebaseapp.com",
@@ -67,142 +301,2505 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let currentUser = null;
+    // ========= Constants =========
+    const FALLBACK_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231f2937'/%3E%3Ccircle cx='50' cy='38' r='18' fill='%236b7280'/%3E%3Cpath d='M18 90c0-18 14-30 32-30s32 12 32 30' fill='%236b7280'/%3E%3C/svg%3E";
+    const FILTERS = [
+      { id: "none", label: "طبيعي", css: "none" },
+      { id: "classic", label: "كلاسيك", css: "contrast(1.12) saturate(1.18) brightness(1.03)" },
+      { id: "bw", label: "أبيض وأسود", css: "grayscale(1) contrast(1.18)" },
+      { id: "warm", label: "دافئ", css: "sepia(0.28) saturate(1.28) contrast(1.05) brightness(1.04)" },
+      { id: "cool", label: "بارد", css: "saturate(0.95) hue-rotate(12deg) contrast(1.08) brightness(1.02)" },
+      { id: "drama", label: "درامي", css: "contrast(1.35) saturate(0.88) brightness(0.92)" },
+      { id: "cinema", label: "سينمائي", css: "sepia(0.16) contrast(1.2) saturate(1.1) brightness(0.95)" }
+    ];
+    const GRADIENTS = [
+      "card-bg-0", "card-bg-1", "card-bg-2", "card-bg-3",
+      "card-bg-4", "card-bg-5", "card-bg-6", "card-bg-7"
+    ];
+    const EMOJIS = ["❤️", "🔥", "😍", "😂", "👏", "💯", "✨", "🥰", "🤩", "🙌", "😎", "🌹"];
+    const STORY_TTL_MS = 24 * 60 * 60 * 1000;
 
-    const authSection = document.getElementById("authSection");
-    const postBox = document.getElementById("postBox");
-    const guestNotice = document.getElementById("guestNotice");
-    const postInput = document.getElementById("postInput");
-    const publishBtn = document.getElementById("publishBtn");
-    const postsFeed = document.getElementById("postsFeed");
-
-    // مراقبة حالة تسجيل الدخول
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      if (user) {
-        postBox.classList.remove("hidden");
-        guestNotice.classList.add("hidden");
-        authSection.innerHTML = `
-          <div class="flex items-center gap-2">
-            <img src="${user.photoURL}" class="w-8 h-8 rounded-full border border-slate-700" alt="avatar" />
-            <span class="text-sm hidden sm:inline">${user.displayName}</span>
-            <button id="logoutBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg text-xs transition">خروج</button>
-          </div>
-        `;
-        document.getElementById("logoutBtn").onclick = () => signOut(auth);
-      } else {
-        postBox.classList.add("hidden");
-        guestNotice.classList.remove("hidden");
-        authSection.innerHTML = `
-          <button id="loginBtn" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition">
-            تسجيل الدخول بـ Google
-          </button>
-        `;
-        document.getElementById("loginBtn").onclick = () => signInWithPopup(auth, provider);
-      }
-    });
-
-    // نشر بوست جديد
-    publishBtn.onclick = async () => {
-      const text = postInput.value.trim();
-      if (!text || !currentUser) return;
-
-      publishBtn.disabled = true;
-      publishBtn.textContent = "جاري النشر...";
-
-      try {
-        await addDoc(collection(db, "posts"), {
-          text,
-          authorName: currentUser.displayName,
-          authorPhoto: currentUser.photoURL,
-          authorUid: currentUser.uid,
-          likes: [],
-          createdAt: serverTimestamp()
-        });
-        postInput.value = "";
-      } catch (err) {
-        alert("حصل خطأ في النشر: " + err.message);
-      } finally {
-        publishBtn.disabled = false;
-        publishBtn.textContent = "نشر";
-      }
+    // ========= App State =========
+    const state = {
+      currentUser: null,
+      me: null,
+      users: new Map(),
+      posts: [],
+      stories: [],
+      chats: [],
+      notifications: [],
+      view: "home",
+      feedMode: "all",
+      profileUid: null,
+      profileTab: "posts",
+      exploreQuery: "",
+      exploreTag: "",
+      activePostId: null,
+      activeComments: [],
+      activeChatId: null,
+      activeOtherUid: null,
+      activeMessages: [],
+      storyGroups: [],
+      storyViewer: { open: false, groupIdx: 0, storyIdx: 0, timer: null, paused: false, progress: 0 },
+      createDraft: { mode: "photo", imageDataUrl: "", imageSource: null, filter: "none", aspect: "square", gradient: 1, caption: "", location: "" },
+      storyDraft: { mode: "photo", imageDataUrl: "", imageSource: null, gradient: 6, text: "" },
+      editPostId: null,
+      pendingDeepLinkHandled: false,
+      loadedPosts: false
     };
 
-    // عرض البوستات لحظياً (Real-time)
-    const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-    onSnapshot(q, (snapshot) => {
-      if (snapshot.empty) {
-        postsFeed.innerHTML = `<p class="text-center text-slate-500 py-8">لا توجد منشورات بعد. كن أول من ينشر!</p>`;
-        return;
-      }
+    let unsubPosts = null, unsubStories = null, unsubUsers = null;
+    let unsubNotifs = null, unsubChats = null, unsubComments = null, unsubMessages = null;
+    let lastTap = { id: null, time: 0 };
 
-      postsFeed.innerHTML = "";
-      snapshot.forEach((docSnap) => {
-        const post = docSnap.data();
-        const postId = docSnap.id;
-        const likes = post.likes || [];
-        const isLiked = currentUser && likes.includes(currentUser.uid);
-        const isOwner = currentUser && currentUser.uid === post.authorUid;
+    // ========= DOM Refs =========
+    const appContainer = document.getElementById("appContainer");
+    const modalRoot = document.getElementById("modalRoot");
+    const toastRoot = document.getElementById("toastRoot");
 
-        const card = document.createElement("div");
-        card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3";
-
-        const timeText = post.createdAt
-          ? new Date(post.createdAt.seconds * 1000).toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" })
-          : "الآن";
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <img src="${post.authorPhoto}" class="w-10 h-10 rounded-full border border-slate-700" alt="avatar" />
-              <div>
-                <p class="font-semibold text-sm text-slate-100">${escapeHtml(post.authorName)}</p>
-                <p class="text-xs text-slate-500">${timeText}</p>
-              </div>
-            </div>
-            ${isOwner ? `<button data-delete="${postId}" class="text-xs text-rose-400 hover:text-rose-300">حذف</button>` : ""}
-          </div>
-          <p class="text-slate-200 whitespace-pre-wrap leading-relaxed">${escapeHtml(post.text)}</p>
-          <div class="pt-2 border-t border-slate-800 flex items-center gap-4">
-            <button data-like="${postId}" class="flex items-center gap-1.5 text-sm ${isLiked ? "text-rose-500" : "text-slate-400 hover:text-rose-400"} transition">
-              <span>${isLiked ? "❤️" : "🤍"}</span>
-              <span>${likes.length}</span>
-            </button>
-          </div>
-        `;
-
-        // تفعيل زر اللايك
-        card.querySelector(`[data-like="${postId}"]`).onclick = async () => {
-          if (!currentUser) {
-            alert("سجل دخولك الأول عشان تعمل لايك.");
-            return;
-          }
-          const postRef = doc(db, "posts", postId);
-          await updateDoc(postRef, {
-            likes: isLiked ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid)
-          });
-        };
-
-        // تفعيل زر الحذف لصاحب البوست فقط
-        const delBtn = card.querySelector(`[data-delete="${postId}"]`);
-        if (delBtn) {
-          delBtn.onclick = async () => {
-            if (confirm("متأكد إنك عايز تحذف المنشور؟")) {
-              await deleteDoc(doc(db, "posts", postId));
-            }
-          };
-        }
-
-        postsFeed.appendChild(card);
-      });
-    });
-
-    // حماية من ثغرات XSS
+    // ========= Security & Utility Helpers =========
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    function safeUrl(url, fallback = "") {
+      if (!url || typeof url !== "string") return fallback;
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(trimmed)) return trimmed;
+      if (trimmed.startsWith("data:image/svg+xml")) return trimmed;
+      return fallback;
+    }
+
+    function safeExternalLink(url) {
+      if (!url || typeof url !== "string") return "";
+      let u = url.trim();
+      if (!u) return "";
+      if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      return /^https?:\/\/[^\s<>"']+$/i.test(u) ? u : "";
+    }
+
+    function toMs(ts) {
+      if (!ts) return Date.now();
+      if (typeof ts === "number") return ts;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (ts.seconds) return ts.seconds * 1000;
+      return Date.now();
+    }
+
+    function timeAgo(ts) {
+      const diff = Math.max(0, Date.now() - toMs(ts));
+      const sec = Math.floor(diff / 1000);
+      if (sec < 60) return "الآن";
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `منذ ${min} د`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `منذ ${hr} س`;
+      const day = Math.floor(hr / 24);
+      if (day < 7) return `منذ ${day} ي`;
+      return new Date(toMs(ts)).toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
+    }
+
+    function formatClock(ts) {
+      return new Date(toMs(ts)).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function getUserInfo(uid, fallbackObj = {}) {
+      const u = state.users.get(uid);
+      if (u) {
+        return {
+          uid,
+          displayName: u.displayName || fallbackObj.authorName || "مستخدم",
+          username: u.username || makeHandle(u.displayName || "user", uid),
+          photoURL: safeUrl(u.photoURL || fallbackObj.authorPhoto, FALLBACK_AVATAR),
+          bio: u.bio || "",
+          website: u.website || "",
+          verified: u.verified === true,
+          followers: Array.isArray(u.followers) ? u.followers : [],
+          following: Array.isArray(u.following) ? u.following : [],
+          saved: Array.isArray(u.saved) ? u.saved : []
+        };
+      }
+      return {
+        uid,
+        displayName: fallbackObj.authorName || "مستخدم",
+        username: makeHandle(fallbackObj.authorName || "user", uid),
+        photoURL: safeUrl(fallbackObj.authorPhoto, FALLBACK_AVATAR),
+        bio: "",
+        website: "",
+        verified: false,
+        followers: [],
+        following: [],
+        saved: []
+      };
+    }
+
+    function makeHandle(name, uid = "") {
+      const base = String(name || "user")
+        .toLowerCase()
+        .replace(/[^a-z0-9_.]/g, "")
+        .slice(0, 14);
+      const suffix = uid ? uid.slice(0, 4).toLowerCase() : Math.floor(100 + Math.random() * 900);
+      return (base.length >= 3 ? base : "user") + "_" + suffix;
+    }
+
+    function verifiedBadgeHtml(size = "w-4 h-4") {
+      return `<svg class="${size} inline-block text-sky-400 shrink-0 align-middle" viewBox="0 0 24 24" fill="currentColor" aria-label="موثّق"><path d="M12 2l2.4 2.1 3.2-.3.9 3.1 2.8 1.6-1 3 1 3-2.8 1.6-.9 3.1-3.2-.3L12 21l-2.4-2.1-3.2.3-.9-3.1-2.8-1.6 1-3-1-3 2.8-1.6.9-3.1 3.2.3L12 2zm-1.1 13.5l5-5-1.4-1.4-3.6 3.6-1.8-1.8-1.4 1.4 3.2 3.2z"/></svg>`;
+    }
+
+    // XSS-safe rich text formatter (escapeHtml runs FIRST!)
+    function formatRichText(raw) {
+      let safe = escapeHtml(raw);
+      safe = safe.replace(/#([\u0600-\u06FF\w]+)/g, (_, tag) =>
+        `<button type="button" data-action="filter-tag" data-tag="${tag}" class="text-sky-400 hover:underline font-semibold">#${tag}</button>`
+      );
+      safe = safe.replace(/@([a-zA-Z0-9_.]{3,28})/g, (_, handle) =>
+        `<button type="button" data-action="open-mention" data-handle="${handle}" class="text-pink-400 hover:underline font-semibold">@${handle}</button>`
+      );
+      return safe;
+    }
+
+    function extractHashtags(text) {
+      const found = String(text || "").match(/#([\u0600-\u06FF\w]+)/g) || [];
+      return [...new Set(found.map(t => t.slice(1).toLowerCase()))].slice(0, 10);
+    }
+
+    function toast(message, type = "info") {
+      const colors = {
+        info: "bg-zinc-900 text-white border-zinc-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500"
+      };
+      const el = document.createElement("div");
+      el.className = `toast-anim px-4 py-2.5 rounded-2xl border text-sm font-semibold shadow-2xl ${colors[type] || colors.info}`;
+      el.textContent = message;
+      toastRoot.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s";
+        setTimeout(() => el.remove(), 260);
+      }, 3000);
+    }
+
+    function lockBody(locked) {
+      document.body.classList.toggle("overflow-hidden", locked);
+    }
+
+    function closeModal() {
+      stopStoryTimer();
+      state.storyViewer.open = false;
+      if (unsubComments) { unsubComments(); unsubComments = null; }
+      state.activePostId = null;
+      modalRoot.innerHTML = "";
+      lockBody(false);
+    }
+
+    function requireAuth(message = "سجّل دخولك الأول بحساب Google عشان تتفاعل") {
+      if (state.currentUser) return true;
+      openAuthModal(message);
+      return false;
+    }
+
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.documentElement.classList.toggle("light", isLight);
+      document.documentElement.classList.toggle("dark", !isLight);
+      localStorage.setItem("mogtama_theme", theme);
+      document.querySelectorAll(".theme-label").forEach(el => {
+        el.textContent = isLight ? "الوضع الداكن" : "الوضع الفاتح";
+      });
+      document.querySelectorAll(".theme-icon").forEach(el => {
+        el.innerHTML = isLight
+          ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+          : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>`;
+      });
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", isLight ? "#fafafa" : "#000000");
+    }
+
+    // ========= Client-side Image Compression (Fits Spark Plan Firestore 1MB Limit!) =========
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+          reject(new Error("اختار ملف صورة صحيح (JPG, PNG, WebP)"));
+          return;
+        }
+        if (file.size > 15 * 1024 * 1024) {
+          reject(new Error("حجم الصورة كبير جداً (أقصى حد 15MB)"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("تعذر تحميل الملف"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderCompressedDataUrl(img, { aspect = "square", filterId = "none", maxSide = 900, maxChars = 540000 } = {}) {
+      const filterObj = FILTERS.find(f => f.id === filterId) || FILTERS[0];
+      let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+
+      if (aspect === "square") {
+        const side = Math.min(sw, sh);
+        sx = (sw - side) / 2;
+        sy = (sh - side) / 2;
+        sw = side; sh = side;
+      } else if (aspect === "portrait") {
+        const ratio = 4 / 5;
+        if (sw / sh > ratio) {
+          const nw = sh * ratio;
+          sx = (sw - nw) / 2; sw = nw;
+        } else {
+          const nh = sw / ratio;
+          sy = (sh - nh) / 2; sh = nh;
+        }
+      } else if (aspect === "story") {
+        const ratio = 9 / 16;
+        if (sw / sh > ratio) {
+          const nw = sh * ratio;
+          sx = (sw - nw) / 2; sw = nw;
+        }
+      }
+
+      let curMax = maxSide;
+      const qualities = [0.78, 0.66, 0.54, 0.42];
+      let dataUrl = "";
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const scale = Math.min(1, curMax / Math.max(sw, sh));
+        const dw = Math.max(120, Math.round(sw * scale));
+        const dh = Math.max(120, Math.round(sh * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = dw;
+        canvas.height = dh;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, dw, dh);
+        try {
+          if (filterObj.css && filterObj.css !== "none" && "filter" in ctx) {
+            ctx.filter = filterObj.css;
+          }
+        } catch {}
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+
+        for (const q of qualities) {
+          dataUrl = canvas.toDataURL("image/jpeg", q);
+          if (dataUrl.length <= maxChars) return dataUrl;
+        }
+        curMax = Math.round(curMax * 0.72);
+      }
+      if (dataUrl.length > 780000) {
+        throw new Error("الصورة كبيرة جداً بعد الضغط، جرّب صورة تانية أصغر.");
+      }
+      return dataUrl;
+    }
+
+    // ========= Firebase Auth & Profile Setup =========
+    async function signInWithGoogle() {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        console.error(err);
+        if (err.code === "auth/popup-blocked") {
+          toast("المتصفح منع النافذة المنبثقة، اسمح بالـ Popups وحاول تاني", "error");
+        } else if (err.code === "auth/popup-closed-by-user") {
+          // silent
+        } else if (err.code === "auth/unauthorized-domain") {
+          toast("الدومين ده مش متضاف في Authorized domains جوه Firebase", "error");
+        } else {
+          toast("خطأ في تسجيل الدخول: " + (err.message || err.code), "error");
+        }
+      }
+    }
+
+    async function ensureUserProfile(user) {
+      const ref = doc(db, "users", user.uid);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) {
+        const profile = {
+          uid: user.uid,
+          displayName: user.displayName || "مستخدم جديد",
+          username: makeHandle(user.displayName, user.uid),
+          photoURL: user.photoURL || "",
+          bio: "",
+          website: "",
+          verified: false,
+          followers: [],
+          following: [],
+          saved: [],
+          createdAt: serverTimestamp(),
+          lastSeen: serverTimestamp()
+        };
+        await setDoc(ref, profile);
+      } else {
+        await updateDoc(ref, { lastSeen: serverTimestamp() }).catch(() => {});
+      }
+    }
+
+    // ========= Real-time Subscriptions =========
+    function startPublicListeners() {
+      if (!unsubUsers) {
+        unsubUsers = onSnapshot(query(collection(db, "users"), limit(80)), (snap) => {
+          state.users.clear();
+          snap.forEach(d => state.users.set(d.id, { uid: d.id, ...d.data() }));
+          if (state.currentUser) {
+            state.me = state.users.get(state.currentUser.uid) || state.me;
+          }
+          updateSidebarChrome();
+          if (state.view === "home" || state.view === "explore" || state.view === "profile") {
+            render();
+          }
+        }, (err) => console.error("Users listener:", err));
+      }
+
+      if (!unsubPosts) {
+        unsubPosts = onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(50)), (snap) => {
+          state.posts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          state.loadedPosts = true;
+          handleDeepLinksOnce();
+          if (state.view === "home" || state.view === "explore" || state.view === "profile") {
+            render();
+          }
+          if (state.activePostId) refreshOpenPostHeader();
+        }, (err) => {
+          console.error("Posts listener:", err);
+          toast("تعذر تحميل المنشورات: " + err.message, "error");
+        });
+      }
+
+      if (!unsubStories) {
+        unsubStories = onSnapshot(query(collection(db, "stories"), orderBy("createdAt", "desc"), limit(40)), (snap) => {
+          const now = Date.now();
+          state.stories = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .filter(s => (now - toMs(s.createdAt)) < STORY_TTL_MS);
+          rebuildStoryGroups();
+          if (state.view === "home") render();
+        }, (err) => console.error("Stories listener:", err));
+      }
+    }
+
+    function startPrivateListeners(uid) {
+      stopPrivateListeners();
+
+      unsubNotifs = onSnapshot(
+        query(collection(db, "users", uid, "notifications"), orderBy("createdAt", "desc"), limit(30)),
+        (snap) => {
+          state.notifications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          updateBadges();
+          if (state.view === "notifications") render();
+        },
+        (err) => console.error("Notifs listener:", err)
+      );
+
+      // No orderBy in query so no composite index is required — sorted in JS!
+      unsubChats = onSnapshot(
+        query(collection(db, "chats"), where("participants", "array-contains", uid)),
+        (snap) => {
+          state.chats = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => toMs(b.lastAt) - toMs(a.lastAt));
+          updateBadges();
+          if (state.view === "messages") renderChatSidebarOnly();
+        },
+        (err) => console.error("Chats listener:", err)
+      );
+    }
+
+    function stopPrivateListeners() {
+      if (unsubNotifs) { unsubNotifs(); unsubNotifs = null; }
+      if (unsubChats) { unsubChats(); unsubChats = null; }
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      state.notifications = [];
+      state.chats = [];
+      state.activeChatId = null;
+      state.activeOtherUid = null;
+      state.activeMessages = [];
+      updateBadges();
+    }
+
+    function rebuildStoryGroups() {
+      const grouped = new Map();
+      // Sort stories oldest -> newest inside each group for viewer
+      const sorted = [...state.stories].sort((a, b) => toMs(a.createdAt) - toMs(b.createdAt));
+      for (const s of sorted) {
+        if (!grouped.has(s.authorUid)) {
+          grouped.set(s.authorUid, { authorUid: s.authorUid, stories: [] });
+        }
+        grouped.get(s.authorUid).stories.push(s);
+      }
+      const myUid = state.currentUser?.uid;
+      state.storyGroups = [...grouped.values()].sort((a, b) => {
+        if (a.authorUid === myUid) return -1;
+        if (b.authorUid === myUid) return 1;
+        const aUnseen = a.stories.some(s => !myUid || !(s.viewers || []).includes(myUid));
+        const bUnseen = b.stories.some(s => !myUid || !(s.viewers || []).includes(myUid));
+        if (aUnseen !== bUnseen) return aUnseen ? -1 : 1;
+        return toMs(b.stories[b.stories.length - 1].createdAt) - toMs(a.stories[a.stories.length - 1].createdAt);
+      });
+    }
+
+    // ========= Notifications Helper =========
+    async function sendNotification(targetUid, payload) {
+      if (!state.currentUser || !targetUid || targetUid === state.currentUser.uid) return;
+      try {
+        await addDoc(collection(db, "users", targetUid, "notifications"), {
+          type: payload.type,
+          fromUid: state.currentUser.uid,
+          postId: payload.postId || "",
+          text: String(payload.text || "").slice(0, 120),
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      } catch (e) { console.warn("notif error:", e); }
+    }
+
+    function updateBadges() {
+      const unreadNotifs = state.notifications.filter(n => !n.read).length;
+      const unreadMsgs = state.chats.filter(c => c.unreadFor === state.currentUser?.uid).length;
+
+      const setBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (count > 0) {
+          el.textContent = count > 99 ? "99+" : String(count);
+          el.classList.remove("hidden");
+        } else {
+          el.classList.add("hidden");
+        }
+      };
+
+      setBadge("notifBadgeDesktop", unreadNotifs);
+      setBadge("notifBadgeMobile", unreadNotifs);
+      setBadge("msgBadgeDesktop", unreadMsgs);
+      setBadge("msgBadgeMobile", unreadMsgs);
+
+      const dot = document.getElementById("msgBadgeBottom");
+      if (dot) dot.classList.toggle("hidden", unreadMsgs === 0);
+    }
+
+    function updateSidebarChrome() {
+      const myAvatar = state.currentUser
+        ? getUserInfo(state.currentUser.uid, { authorPhoto: state.currentUser.photoURL }).photoURL
+        : null;
+
+      const sWrap = document.getElementById("sidebarAvatarWrap");
+      const bWrap = document.getElementById("bottomAvatarWrap");
+      if (myAvatar) {
+        const imgTag = `<img src="${myAvatar}" class="w-full h-full object-cover" alt="حسابي" />`;
+        if (sWrap) sWrap.innerHTML = imgTag;
+        if (bWrap) bWrap.innerHTML = imgTag;
+      } else {
+        const icon = `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>`;
+        if (sWrap) sWrap.innerHTML = icon;
+        if (bWrap) bWrap.innerHTML = icon;
+      }
+
+      const authArea = document.getElementById("sidebarAuthArea");
+      if (authArea) {
+        if (state.currentUser) {
+          const info = getUserInfo(state.currentUser.uid);
+          authArea.innerHTML = `
+            <div class="flex items-center justify-between gap-2 px-2 py-1.5">
+              <button data-action="open-my-profile" class="flex items-center gap-2.5 min-w-0 text-right">
+                <img src="${info.photoURL}" class="w-8 h-8 rounded-full object-cover border border-theme shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs font-bold truncate">${escapeHtml(info.displayName)}</p>
+                  <p class="text-[11px] text-muted truncate font-latin" dir="ltr">@${escapeHtml(info.username)}</p>
+                </div>
+              </button>
+              <button data-action="logout" class="p-2 rounded-lg text-rose-400 hover:bg-rose-500/10 transition shrink-0" title="تسجيل الخروج">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              </button>
+            </div>
+          `;
+        } else {
+          authArea.innerHTML = `
+            <button data-action="login" class="w-full brand-grad text-white font-bold text-sm py-2.5 rounded-xl shadow-lg hover:opacity-95 transition">
+              تسجيل الدخول بـ Google
+            </button>
+          `;
+        }
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const match = btn.dataset.nav === state.view && !(state.view === "profile" && btn.dataset.nav === "profile" && state.profileUid !== state.currentUser?.uid);
+        btn.classList.toggle("nav-item-active", match);
+      });
+    }
+
+    // ========= Deep Links (?post=ID / ?user=UID) =========
+    async function handleDeepLinksOnce() {
+      if (state.pendingDeepLinkHandled) return;
+      state.pendingDeepLinkHandled = true;
+      const params = new URLSearchParams(location.search);
+      const postId = params.get("post");
+      const userId = params.get("user");
+      if (userId) {
+        state.view = "profile";
+        state.profileUid = userId;
+        state.profileTab = "posts";
+        render();
+      } else if (postId) {
+        openPostModal(postId);
+      }
+    }
+
+    // ========= Core Actions =========
+    async function toggleLike(postId, onlyLike = false) {
+      if (!requireAuth()) return;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const uid = state.currentUser.uid;
+      const likes = Array.isArray(post.likes) ? post.likes : [];
+      const isLiked = likes.includes(uid);
+      if (onlyLike && isLiked) return;
+
+      try {
+        await updateDoc(doc(db, "posts", postId), {
+          likes: isLiked ? arrayRemove(uid) : arrayUnion(uid)
+        });
+        if (!isLiked) {
+          sendNotification(post.authorUid, {
+            type: "like",
+            postId,
+            text: post.text || "منشورك"
+          });
+        }
+      } catch (err) {
+        toast("خطأ في الإعجاب: " + err.message, "error");
+      }
+    }
+
+    async function toggleSave(postId) {
+      if (!requireAuth()) return;
+      const uid = state.currentUser.uid;
+      const saved = Array.isArray(state.me?.saved) ? state.me.saved : [];
+      const isSaved = saved.includes(postId);
+      try {
+        await updateDoc(doc(db, "users", uid), {
+          saved: isSaved ? arrayRemove(postId) : arrayUnion(postId)
+        });
+        toast(isSaved ? "تمت الإزالة من المحفوظات" : "تم حفظ المنشور في مفضلتك ✨", "success");
+      } catch (err) {
+        toast("تعذر الحفظ: " + err.message, "error");
+      }
+    }
+
+    async function toggleFollow(targetUid) {
+      if (!requireAuth()) return;
+      const myUid = state.currentUser.uid;
+      if (targetUid === myUid) return;
+      const meInfo = getUserInfo(myUid);
+      const isFollowing = meInfo.following.includes(targetUid);
+      try {
+        await Promise.all([
+          updateDoc(doc(db, "users", myUid), {
+            following: isFollowing ? arrayRemove(targetUid) : arrayUnion(targetUid)
+          }),
+          updateDoc(doc(db, "users", targetUid), {
+            followers: isFollowing ? arrayRemove(myUid) : arrayUnion(myUid)
+          })
+        ]);
+        if (!isFollowing) {
+          sendNotification(targetUid, { type: "follow", text: "بدأ بمتابعتك" });
+          toast("تمت المتابعة بنجاح", "success");
+        } else {
+          toast("تم إلغاء المتابعة");
+        }
+      } catch (err) {
+        toast("خطأ في المتابعة: " + err.message, "error");
+      }
+    }
+
+    async function deletePost(postId) {
+      const ok = await openConfirmModal("حذف المنشور", "هل أنت متأكد إنك عايز تحذف المنشور ده نهائياً؟");
+      if (!ok) return;
+      try {
+        await deleteDoc(doc(db, "posts", postId));
+        if (state.activePostId === postId) closeModal();
+        toast("تم حذف المنشور", "success");
+      } catch (err) {
+        toast("تعذر الحذف: " + err.message, "error");
+      }
+    }
+
+    async function sharePost(postId) {
+      const url = `${location.origin}${location.pathname}?post=${encodeURIComponent(postId)}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "مجتمعنا", text: "شوف المنشور ده على مجتمعنا!", url });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(url);
+        toast("تم نسخ رابط المنشور 📋", "success");
+      } catch {
+        toast("الرابط: " + url);
+      }
+    }
+
+    async function shareProfile(uid) {
+      const url = `${location.origin}${location.pathname}?user=${encodeURIComponent(uid)}`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "حساب على مجتمعنا", url });
+          return;
+        }
+      } catch {}
+      try {
+        await navigator.clipboard.writeText(url);
+        toast("تم نسخ رابط الحساب 📋", "success");
+      } catch {
+        toast("الرابط: " + url);
+      }
+    }
+
+    // ========= Views Rendering =========
+    function render() {
+      updateSidebarChrome();
+      if (state.view === "home") renderHome();
+      else if (state.view === "explore") renderExplore();
+      else if (state.view === "messages") renderMessages();
+      else if (state.view === "notifications") renderNotifications();
+      else if (state.view === "profile") renderProfile();
+    }
+
+    function renderHome() {
+      const myUid = state.currentUser?.uid;
+      const myInfo = myUid ? getUserInfo(myUid) : null;
+      const visiblePosts = state.feedMode === "following" && myInfo
+        ? state.posts.filter(p => p.authorUid === myUid || myInfo.following.includes(p.authorUid))
+        : state.posts;
+
+      const suggestions = [...state.users.values()]
+        .filter(u => u.uid !== myUid && (!myInfo || !myInfo.following.includes(u.uid)))
+        .slice(0, 5);
+
+      const storiesHtml = renderStoriesTray();
+      const postsHtml = !state.loadedPosts
+        ? `<div class="surface border rounded-2xl p-8 text-center text-muted animate-pulse">جاري تحميل آخر المنشورات...</div>`
+        : visiblePosts.length === 0
+          ? `<div class="surface border rounded-2xl p-10 text-center space-y-3">
+              <div class="text-4xl">✨</div>
+              <p class="font-bold text-lg">${state.feedMode === "following" ? "لسه ما بتتابعش حد نشر حاجة" : "مفيش منشورات لسه"}</p>
+              <p class="text-sm text-muted">${state.feedMode === "following" ? "استكشف الناس في تبويب استكشف أو حوّل لـ الكل" : "كن أول واحد يشارك صورة أو فكرة مع مجتمعنا!"}</p>
+              <button data-action="open-create" class="brand-grad text-white font-bold text-sm px-5 py-2.5 rounded-xl">نشر أول بوست</button>
+            </div>`
+          : visiblePosts.map(p => renderPostCard(p)).join("");
+
+      appContainer.innerHTML = `
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,600px)_300px] gap-6 justify-center">
+          <section class="space-y-4 w-full max-w-[600px] mx-auto">
+            <!-- Stories Bar -->
+            ${storiesHtml}
+
+            <!-- Feed Toggle -->
+            <div class="flex items-center justify-between px-3 sm:px-0">
+              <div class="inline-flex surface-2 border rounded-2xl p-1">
+                <button data-action="feed-mode" data-mode="all" class="px-4 py-1.5 rounded-xl text-sm font-bold transition ${state.feedMode === "all" ? "surface border shadow-sm" : "text-muted"}">الكل</button>
+                <button data-action="feed-mode" data-mode="following" class="px-4 py-1.5 rounded-xl text-sm font-bold transition ${state.feedMode === "following" ? "surface border shadow-sm" : "text-muted"}">المتابَعون</button>
+              </div>
+              <button data-action="open-create" class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+                منشور جديد
+              </button>
+            </div>
+
+            <!-- Guest Welcome Banner -->
+            ${!state.currentUser ? `
+              <div class="mx-3 sm:mx-0 surface border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                  <p class="font-bold text-sm">أهلاً بيك في مجتمعنا 👋</p>
+                  <p class="text-xs text-muted">سجّل دخولك بحساب Google لتنشر صور، قصص، لايكات ورسائل خاصة.</p>
+                </div>
+                <button data-action="login" class="shrink-0 brand-grad text-white text-sm font-bold px-5 py-2 rounded-xl shadow-md">دخول بـ Google</button>
+              </div>
+            ` : ""}
+
+            <!-- Posts Feed -->
+            <div class="space-y-4">
+              ${postsHtml}
+            </div>
+          </section>
+
+          <!-- Desktop Suggestions Panel -->
+          <aside class="hidden xl:block space-y-4 pt-2">
+            ${myInfo ? `
+              <div class="flex items-center justify-between gap-3 px-2">
+                <button data-action="open-my-profile" class="flex items-center gap-3 min-w-0 text-right">
+                  <img src="${myInfo.photoURL}" class="w-12 h-12 rounded-full object-cover border border-theme shrink-0" />
+                  <div class="min-w-0">
+                    <p class="font-bold text-sm truncate flex items-center gap-1">${escapeHtml(myInfo.displayName)} ${myInfo.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}</p>
+                    <p class="text-xs text-muted font-latin truncate" dir="ltr">@${escapeHtml(myInfo.username)}</p>
+                  </div>
+                </button>
+                <button data-action="open-edit-profile" class="text-xs font-bold text-sky-400 hover:underline shrink-0">تعديل</button>
+              </div>
+            ` : ""}
+
+            <div class="surface border rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-muted">مقترح لك للمتابعة</h3>
+                <button data-action="nav" data-view="explore" class="text-xs font-bold hover:underline">الكل</button>
+              </div>
+              ${suggestions.length === 0
+                ? `<p class="text-xs text-muted py-2">أنت متابع كل الأعضاء الحاليين 🎉</p>`
+                : suggestions.map(u => {
+                    const ui = getUserInfo(u.uid, u);
+                    return `
+                      <div class="flex items-center justify-between gap-2.5">
+                        <button data-action="open-profile" data-uid="${u.uid}" class="flex items-center gap-2.5 min-w-0 text-right">
+                          <img src="${ui.photoURL}" class="w-9 h-9 rounded-full object-cover border border-theme shrink-0" />
+                          <div class="min-w-0">
+                            <p class="text-xs font-bold truncate flex items-center gap-1">${escapeHtml(ui.displayName)} ${ui.verified ? verifiedBadgeHtml("w-3 h-3") : ""}</p>
+                            <p class="text-[11px] text-muted truncate font-latin" dir="ltr">@${escapeHtml(ui.username)}</p>
+                          </div>
+                        </button>
+                        <button data-action="toggle-follow" data-uid="${u.uid}" class="text-xs font-bold text-sky-400 hover:text-sky-300 shrink-0">متابعة</button>
+                      </div>
+                    `;
+                  }).join("")}
+            </div>
+
+            <p class="text-[11px] text-muted px-2 leading-relaxed">
+              مجتمعنا © ${new Date().getFullYear()} · منصة تواصل اجتماعي لحظية تعمل بالكامل على Firebase + GitHub Pages.
+            </p>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderStoriesTray() {
+      const myUid = state.currentUser?.uid;
+      const myGroupIdx = state.storyGroups.findIndex(g => g.authorUid === myUid);
+      const myPhoto = myUid ? getUserInfo(myUid, { authorPhoto: state.currentUser.photoURL }).photoURL : FALLBACK_AVATAR;
+
+      const addItem = `
+        <button data-action="open-story-create" class="flex flex-col items-center gap-1.5 shrink-0 w-[72px]">
+          <div class="relative w-16 h-16 rounded-full p-0.5 border border-dashed border-sky-400/70">
+            <img src="${myPhoto}" class="w-full h-full rounded-full object-cover opacity-90" alt="قصتك" />
+            <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 rounded-full bg-sky-500 text-white border-2 flex items-center justify-center shadow" style="border-color: var(--bg);">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </div>
+          <span class="text-[11px] font-semibold truncate w-full text-center">${myGroupIdx >= 0 ? "إضافة قصة" : "قصتك"}</span>
+        </button>
+      `;
+
+      const groupItems = state.storyGroups.map((grp, idx) => {
+        const u = getUserInfo(grp.authorUid, grp.stories[0]);
+        const unseen = grp.stories.some(s => !myUid || !(s.viewers || []).includes(myUid));
+        return `
+          <button data-action="open-story" data-group="${idx}" class="flex flex-col items-center gap-1.5 shrink-0 w-[72px] group">
+            <div class="w-16 h-16 rounded-full ${unseen ? "story-ring" : "story-ring-seen"} transition group-active:scale-95">
+              <div class="w-full h-full rounded-full p-[2px]" style="background: var(--bg);">
+                <img src="${u.photoURL}" class="w-full h-full rounded-full object-cover" alt="${escapeHtml(u.displayName)}" />
+              </div>
+            </div>
+            <span class="text-[11px] font-medium truncate w-full text-center ${unseen ? "" : "text-muted"}">${grp.authorUid === myUid ? "عرض قصتك" : escapeHtml(u.displayName.split(" ")[0])}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="surface sm:border sm:rounded-2xl px-3 py-3.5 border-y border-theme overflow-x-auto no-scrollbar">
+          <div class="flex items-center gap-3">
+            ${addItem}
+            ${groupItems}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPostCard(post) {
+      const uid = state.currentUser?.uid;
+      const author = getUserInfo(post.authorUid, post);
+      const likes = Array.isArray(post.likes) ? post.likes : [];
+      const isLiked = uid && likes.includes(uid);
+      const isOwner = uid && uid === post.authorUid;
+      const isSaved = uid && (state.me?.saved || []).includes(post.id);
+      const isFollowing = uid && (state.me?.following || []).includes(post.authorUid);
+      const commentsCount = Number(post.commentsCount || 0);
+      const hasImage = Boolean(safeUrl(post.imageUrl));
+      const cardGrad = GRADIENTS.includes(post.cardGradient) ? post.cardGradient : "card-bg-0";
+
+      return `
+        <article class="surface sm:border sm:rounded-2xl border-y border-theme overflow-hidden" data-post-id="${post.id}">
+          <!-- Post Header -->
+          <div class="flex items-center justify-between px-3.5 py-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <button data-action="open-profile" data-uid="${post.authorUid}" class="shrink-0">
+                <img src="${author.photoURL}" class="w-9 h-9 rounded-full object-cover border border-theme" alt="${escapeHtml(author.displayName)}" />
+              </button>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <button data-action="open-profile" data-uid="${post.authorUid}" class="text-sm font-bold truncate hover:underline">
+                    ${escapeHtml(author.displayName)}
+                  </button>
+                  ${author.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}
+                  ${uid && !isOwner && !isFollowing ? `
+                    <span class="text-muted text-xs">•</span>
+                    <button data-action="toggle-follow" data-uid="${post.authorUid}" class="text-xs font-bold text-sky-400 hover:text-sky-300">متابعة</button>
+                  ` : ""}
+                </div>
+                <p class="text-[11px] text-muted truncate">
+                  ${timeAgo(post.createdAt)}${post.location ? ` · 📍 ${escapeHtml(post.location)}` : ""}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1">
+              ${isOwner ? `
+                <button data-action="open-edit-post" data-post="${post.id}" class="p-1.5 rounded-lg text-muted hover:bg-zinc-500/10" title="تعديل">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+                </button>
+                <button data-action="delete-post" data-post="${post.id}" class="p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10" title="حذف">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6m5 0V4h4v2"/></svg>
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Post Media (Supports Double-Tap Like!) -->
+          ${hasImage ? `
+            <div data-action="doubletap-post" data-post="${post.id}" class="relative bg-black select-none cursor-pointer overflow-hidden flex items-center justify-center max-h-[640px]">
+              <img src="${safeUrl(post.imageUrl)}" loading="lazy" class="w-full h-auto max-h-[640px] object-contain" alt="منشور" />
+              <div class="heart-overlay absolute top-1/2 left-1/2 pointer-events-none"></div>
+            </div>
+          ` : `
+            <div data-action="doubletap-post" data-post="${post.id}" class="relative ${cardGrad} text-white select-none cursor-pointer min-h-[260px] px-7 py-10 flex items-center justify-center text-center">
+              <p class="text-xl sm:text-2xl font-bold leading-relaxed whitespace-pre-wrap break-words drop-shadow">${formatRichText(post.text)}</p>
+              <div class="heart-overlay absolute top-1/2 left-1/2 pointer-events-none"></div>
+            </div>
+          `}
+
+          <!-- Actions Bar -->
+          <div class="px-3.5 pt-3 pb-1 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <button data-action="toggle-like" data-post="${post.id}" class="transition active:scale-90 ${isLiked ? "text-rose-500 like-bump" : "hover:text-rose-400"}" aria-label="إعجاب">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="${isLiked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button data-action="open-post" data-post="${post.id}" class="transition hover:text-sky-400 active:scale-90" aria-label="تعليقات">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </button>
+              <button data-action="share-post" data-post="${post.id}" class="transition hover:text-emerald-400 active:scale-90" aria-label="مشاركة">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <button data-action="toggle-save" data-post="${post.id}" class="transition active:scale-90 ${isSaved ? "text-amber-400" : "hover:text-amber-400"}" aria-label="حفظ">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+
+          <!-- Meta & Caption -->
+          <div class="px-3.5 pb-3.5 space-y-1.5">
+            ${likes.length > 0 ? `
+              <button data-action="show-likes" data-post="${post.id}" class="text-sm font-bold hover:underline">
+                ${likes.length.toLocaleString("ar-EG")} إعجاب
+              </button>
+            ` : ""}
+
+            ${hasImage && post.text ? `
+              <p class="text-sm leading-relaxed whitespace-pre-wrap break-words">
+                <button data-action="open-profile" data-uid="${post.authorUid}" class="font-bold hover:underline ml-1">${escapeHtml(author.displayName)}</button>
+                ${formatRichText(post.text)}
+              </p>
+            ` : ""}
+
+            <button data-action="open-post" data-post="${post.id}" class="block text-xs text-muted hover:text-sky-400 transition pt-0.5">
+              ${commentsCount > 0 ? `عرض كل التعليقات (${commentsCount.toLocaleString("ar-EG")})` : "أضف أول تعليق..."}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExplore() {
+      const q = state.exploreQuery.trim().toLowerCase();
+      const tag = state.exploreTag.toLowerCase();
+
+      // Compute trending tags
+      const tagCounts = new Map();
+      for (const p of state.posts) {
+        for (const t of extractHashtags(p.text)) {
+          tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+        }
+      }
+      const trendingTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+
+      const matchedUsers = q
+        ? [...state.users.values()].filter(u =>
+            (u.displayName || "").toLowerCase().includes(q) ||
+            (u.username || "").toLowerCase().includes(q)
+          ).slice(0, 12)
+        : [];
+
+      const filteredPosts = state.posts.filter(p => {
+        if (tag) {
+          return extractHashtags(p.text).includes(tag);
+        }
+        if (q) {
+          const author = getUserInfo(p.authorUid, p);
+          return (p.text || "").toLowerCase().includes(q) ||
+                 (p.location || "").toLowerCase().includes(q) ||
+                 author.displayName.toLowerCase().includes(q) ||
+                 author.username.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      appContainer.innerHTML = `
+        <div class="max-w-4xl mx-auto px-3 sm:px-0 space-y-5">
+          <!-- Search Bar -->
+          <div class="relative">
+            <svg class="w-5 h-5 text-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input id="exploreSearchInput" type="search" value="${escapeHtml(state.exploreQuery)}"
+              placeholder="ابحث عن أشخاص، @username، هاشتاج، أو مكان..."
+              class="w-full surface border rounded-2xl pr-12 pl-4 py-3 text-sm focus:outline-none focus:border-sky-500 transition" />
+          </div>
+
+          <!-- Trending Hashtags -->
+          ${trendingTags.length > 0 || tag ? `
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <button data-action="filter-tag" data-tag="" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${!tag ? "brand-grad text-white border-transparent" : "surface"}">الكل</button>
+              ${trendingTags.map(([t, cnt]) => `
+                <button data-action="filter-tag" data-tag="${escapeHtml(t)}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${tag === t ? "brand-grad text-white border-transparent" : "surface hover:border-sky-500"}">
+                  #${escapeHtml(t)} <span class="opacity-70 mr-1">${cnt}</span>
+                </button>
+              `).join("")}
+            </div>
+          ` : ""}
+
+          <!-- Matched Users -->
+          ${matchedUsers.length > 0 ? `
+            <div class="surface border rounded-2xl p-4 space-y-3">
+              <h3 class="text-xs font-bold text-muted">الأشخاص</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${matchedUsers.map(u => {
+                  const ui = getUserInfo(u.uid, u);
+                  return `
+                    <button data-action="open-profile" data-uid="${u.uid}" class="flex items-center gap-3 p-2 rounded-xl hover:bg-zinc-500/10 transition text-right">
+                      <img src="${ui.photoURL}" class="w-11 h-11 rounded-full object-cover border border-theme shrink-0" />
+                      <div class="min-w-0">
+                        <p class="font-bold text-sm truncate flex items-center gap-1">${escapeHtml(ui.displayName)} ${ui.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}</p>
+                        <p class="text-xs text-muted font-latin truncate" dir="ltr">@${escapeHtml(ui.username)}</p>
+                      </div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Explore 3-Column Grid -->
+          ${filteredPosts.length === 0 ? `
+            <div class="surface border rounded-2xl p-12 text-center space-y-2">
+              <div class="text-3xl">🔍</div>
+              <p class="font-bold">مفيش نتائج مطابقة</p>
+              <p class="text-xs text-muted">جرّب كلمة تانية أو امسح البحث.</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-3 gap-1 sm:gap-2">
+              ${filteredPosts.map(p => renderGridTile(p)).join("")}
+            </div>
+          `}
+        </div>
+      `;
+
+      const input = document.getElementById("exploreSearchInput");
+      if (input) {
+        input.addEventListener("input", (e) => {
+          state.exploreQuery = e.target.value;
+          if (state.exploreQuery) state.exploreTag = "";
+          const pos = input.selectionStart;
+          renderExplore();
+          const newInput = document.getElementById("exploreSearchInput");
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+    }
+
+    function renderGridTile(p) {
+      const hasImage = Boolean(safeUrl(p.imageUrl));
+      const grad = GRADIENTS.includes(p.cardGradient) ? p.cardGradient : "card-bg-0";
+      const likesCount = (p.likes || []).length;
+      const commentsCount = Number(p.commentsCount || 0);
+      return `
+        <button data-action="open-post" data-post="${p.id}" class="relative aspect-square overflow-hidden sm:rounded-xl group bg-zinc-900">
+          ${hasImage
+            ? `<img src="${safeUrl(p.imageUrl)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" alt="منشور" />`
+            : `<div class="${grad} w-full h-full p-2.5 sm:p-4 flex items-center justify-center text-white text-center">
+                <p class="text-[11px] sm:text-sm font-bold line-clamp-4 leading-snug">${escapeHtml(p.text)}</p>
+              </div>`
+          }
+          <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-3 text-white font-bold text-xs sm:text-sm">
+            <span class="flex items-center gap-1">❤️ ${likesCount}</span>
+            <span class="flex items-center gap-1">💬 ${commentsCount}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    // ========= Profile View =========
+    function renderProfile() {
+      const uid = state.profileUid || state.currentUser?.uid;
+      if (!uid) {
+        appContainer.innerHTML = `
+          <div class="max-w-md mx-auto surface border rounded-2xl p-8 text-center space-y-4 mt-8">
+            <div class="text-4xl">👤</div>
+            <h2 class="font-bold text-lg">سجّل دخولك لعرض ملفك الشخصي</h2>
+            <p class="text-sm text-muted">هتقدر تعدل صورتك، نبذتك، اسم المستخدم، وتشوف منشوراتك والمحفوظات.</p>
+            <button data-action="login" class="brand-grad text-white font-bold px-6 py-2.5 rounded-xl shadow-lg">تسجيل الدخول بـ Google</button>
+          </div>
+        `;
+        return;
+      }
+
+      const info = getUserInfo(uid);
+      const isMe = state.currentUser?.uid === uid;
+      const isFollowing = state.currentUser && (state.me?.following || []).includes(uid);
+      const myPosts = state.posts.filter(p => p.authorUid === uid);
+      const savedIds = isMe ? (state.me?.saved || []) : [];
+      const savedPosts = isMe ? state.posts.filter(p => savedIds.includes(p.id)) : [];
+      const tabPosts = state.profileTab === "saved" && isMe ? savedPosts : myPosts;
+
+      appContainer.innerHTML = `
+        <div class="max-w-4xl mx-auto px-3 sm:px-0 space-y-6">
+          <!-- Profile Header -->
+          <div class="surface border rounded-3xl p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 sm:gap-8">
+              <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-full p-1 story-ring shrink-0">
+                <img src="${info.photoURL}" class="w-full h-full rounded-full object-cover border-4" style="border-color: var(--surface);" alt="${escapeHtml(info.displayName)}" />
+              </div>
+
+              <div class="flex-1 text-center sm:text-right space-y-3 min-w-0 w-full">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold flex items-center justify-center sm:justify-start gap-1.5">
+                      <span>${escapeHtml(info.displayName)}</span>
+                      ${info.verified ? verifiedBadgeHtml("w-5 h-5") : ""}
+                    </h1>
+                    <p class="text-sm text-muted font-latin" dir="ltr">@${escapeHtml(info.username)}</p>
+                  </div>
+
+                  <div class="flex items-center justify-center gap-2 flex-wrap">
+                    ${isMe ? `
+                      <button data-action="open-edit-profile" class="surface-2 border px-4 py-2 rounded-xl text-sm font-bold hover:opacity-80 transition">تعديل الحساب</button>
+                      <button data-action="share-profile" data-uid="${uid}" class="surface-2 border px-3 py-2 rounded-xl text-sm font-bold hover:opacity-80 transition">مشاركة</button>
+                      <button data-action="logout" class="bg-rose-500/15 text-rose-400 border border-rose-500/30 px-3 py-2 rounded-xl text-sm font-bold lg:hidden">خروج</button>
+                    ` : `
+                      <button data-action="toggle-follow" data-uid="${uid}" class="px-5 py-2 rounded-xl text-sm font-bold transition ${isFollowing ? "surface-2 border" : "brand-grad text-white shadow-md"}">
+                        ${isFollowing ? "تتابعه ✓" : "متابعة"}
+                      </button>
+                      <button data-action="start-chat" data-uid="${uid}" class="surface-2 border px-4 py-2 rounded-xl text-sm font-bold hover:opacity-80 transition">مراسلة</button>
+                      <button data-action="share-profile" data-uid="${uid}" class="surface-2 border p-2 rounded-xl hover:opacity-80 transition" title="مشاركة">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                      </button>
+                    `}
+                  </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="flex items-center justify-center sm:justify-start gap-6 text-sm pt-1">
+                  <div><span class="font-extrabold">${myPosts.length.toLocaleString("ar-EG")}</span> <span class="text-muted">منشور</span></div>
+                  <button data-action="show-followers" data-uid="${uid}" class="hover:underline"><span class="font-extrabold">${info.followers.length.toLocaleString("ar-EG")}</span> <span class="text-muted">متابِع</span></button>
+                  <button data-action="show-following" data-uid="${uid}" class="hover:underline"><span class="font-extrabold">${info.following.length.toLocaleString("ar-EG")}</span> <span class="text-muted">يتابِع</span></button>
+                </div>
+
+                <!-- Bio & Website -->
+                ${info.bio ? `<p class="text-sm whitespace-pre-wrap leading-relaxed">${formatRichText(info.bio)}</p>` : ""}
+                ${safeExternalLink(info.website) ? `
+                  <a href="${safeExternalLink(info.website)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm text-sky-400 hover:underline font-latin" dir="ltr">
+                    🔗 ${escapeHtml(info.website.replace(/^https?:\/\//i, ""))}
+                  </a>
+                ` : ""}
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Tabs -->
+          <div class="flex items-center justify-center gap-8 border-b border-theme">
+            <button data-action="profile-tab" data-tab="posts" class="pb-3 text-sm font-bold border-b-2 transition flex items-center gap-2 ${state.profileTab === "posts" ? "border-sky-400 text-sky-400" : "border-transparent text-muted"}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              المنشورات
+            </button>
+            ${isMe ? `
+              <button data-action="profile-tab" data-tab="saved" class="pb-3 text-sm font-bold border-b-2 transition flex items-center gap-2 ${state.profileTab === "saved" ? "border-amber-400 text-amber-400" : "border-transparent text-muted"}">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                المحفوظات
+              </button>
+            ` : ""}
+          </div>
+
+          <!-- Posts Grid -->
+          ${tabPosts.length === 0 ? `
+            <div class="surface border rounded-2xl p-12 text-center space-y-2">
+              <div class="text-4xl">${state.profileTab === "saved" ? "🔖" : "📷"}</div>
+              <p class="font-bold">${state.profileTab === "saved" ? "مفيش منشورات محفوظة" : "مفيش منشورات بعد"}</p>
+              <p class="text-xs text-muted">${state.profileTab === "saved" ? "اضغط أيقونة الحفظ تحت أي بوست عشان يرجعلك هنا." : ""}</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-3 gap-1 sm:gap-2">
+              ${tabPosts.map(p => renderGridTile(p)).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // ========= Notifications View =========
+    function renderNotifications() {
+      if (!state.currentUser) {
+        appContainer.innerHTML = `
+          <div class="max-w-md mx-auto surface border rounded-2xl p-8 text-center space-y-4 mt-8">
+            <div class="text-4xl">🔔</div>
+            <h2 class="font-bold text-lg">سجّل دخولك لمتابعة الإشعارات</h2>
+            <button data-action="login" class="brand-grad text-white font-bold px-6 py-2.5 rounded-xl">دخول بـ Google</button>
+          </div>
+        `;
+        return;
+      }
+
+      const unreadCount = state.notifications.filter(n => !n.read).length;
+
+      appContainer.innerHTML = `
+        <div class="max-w-2xl mx-auto px-3 sm:px-0 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-extrabold">الإشعارات</h2>
+            ${unreadCount > 0 ? `<button data-action="mark-all-read" class="text-xs font-bold text-sky-400 hover:underline">تحديد الكل كمقروء (${unreadCount})</button>` : ""}
+          </div>
+
+          ${state.notifications.length === 0 ? `
+            <div class="surface border rounded-2xl p-12 text-center space-y-2">
+              <div class="text-4xl">💤</div>
+              <p class="font-bold">مفيش إشعارات دلوقتي</p>
+              <p class="text-xs text-muted">لما حد يعملك لايك أو كومنت أو يتابعك هيظهر هنا لحظياً.</p>
+            </div>
+          ` : `
+            <div class="surface border rounded-2xl divide-y border-theme overflow-hidden">
+              ${state.notifications.map(n => {
+                const actor = getUserInfo(n.fromUid);
+                const icon = n.type === "like" ? "❤️" : n.type === "comment" ? "💬" : n.type === "follow" ? "👤" : "🔔";
+                const msg = n.type === "like" ? "أُعجب بمنشورك"
+                          : n.type === "comment" ? `علّق على منشورك: ${n.text || ""}`
+                          : n.type === "follow" ? "بدأ بمتابعتك"
+                          : n.type === "mention" ? "أشار إليك في منشور"
+                          : n.text;
+                return `
+                  <button data-action="open-notif" data-id="${n.id}" data-post="${escapeHtml(n.postId || "")}" data-uid="${escapeHtml(n.fromUid || "")}"
+                    class="w-full p-3.5 flex items-center gap-3 text-right hover:bg-zinc-500/10 transition ${!n.read ? "bg-sky-500/5" : ""}">
+                    <div class="relative shrink-0">
+                      <img src="${actor.photoURL}" class="w-11 h-11 rounded-full object-cover border border-theme" />
+                      <span class="absolute -bottom-1 -left-1 text-xs leading-none rounded-full p-0.5 surface">${icon}</span>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm leading-snug"><span class="font-bold">${escapeHtml(actor.displayName)}</span> ${escapeHtml(msg)}</p>
+                      <p class="text-[11px] text-muted mt-0.5">${timeAgo(n.createdAt)}</p>
+                    </div>
+                    ${!n.read ? `<span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    async function markAllNotifsRead() {
+      if (!state.currentUser) return;
+      const unread = state.notifications.filter(n => !n.read);
+      await Promise.all(unread.map(n =>
+        updateDoc(doc(db, "users", state.currentUser.uid, "notifications", n.id), { read: true }).catch(() => {})
+      ));
+      toast("تم تحديد الإشعارات كمقروءة");
+    }
+
+    // ========= Direct Messages View =========
+    function renderMessages() {
+      if (!state.currentUser) {
+        appContainer.innerHTML = `
+          <div class="max-w-md mx-auto surface border rounded-2xl p-8 text-center space-y-4 mt-8">
+            <div class="text-4xl">💬</div>
+            <h2 class="font-bold text-lg">سجّل دخولك لاستخدام الرسائل الخاصة</h2>
+            <button data-action="login" class="brand-grad text-white font-bold px-6 py-2.5 rounded-xl">دخول بـ Google</button>
+          </div>
+        `;
+        return;
+      }
+
+      const showChatPaneOnMobile = Boolean(state.activeOtherUid);
+
+      appContainer.innerHTML = `
+        <div class="max-w-5xl mx-auto px-0 sm:px-0 surface sm:border sm:rounded-3xl border-y border-theme overflow-hidden grid grid-cols-1 md:grid-cols-[320px_1fr] h-[calc(100vh-140px)] lg:h-[calc(100vh-72px)] min-h-[480px]">
+          <!-- Chats List -->
+          <div id="chatSidebar" class="${showChatPaneOnMobile ? "hidden md:flex" : "flex"} flex-col border-l border-theme h-full overflow-hidden">
+            <div class="p-4 border-b border-theme flex items-center justify-between shrink-0">
+              <h2 class="font-extrabold text-lg">الرسائل</h2>
+              <button data-action="open-new-chat" class="p-2 rounded-xl surface-2 border hover:border-sky-400 transition" title="محادثة جديدة">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+              </button>
+            </div>
+            <div id="chatListItems" class="flex-1 overflow-y-auto divide-y border-theme"></div>
+          </div>
+
+          <!-- Active Chat Pane -->
+          <div id="chatMainPane" class="${showChatPaneOnMobile ? "flex" : "hidden md:flex"} flex-col h-full overflow-hidden"></div>
+        </div>
+      `;
+
+      renderChatSidebarOnly();
+      renderChatMainPane();
+    }
+
+    function renderChatSidebarOnly() {
+      const wrap = document.getElementById("chatListItems");
+      if (!wrap) return;
+      const myUid = state.currentUser?.uid;
+      if (state.chats.length === 0) {
+        wrap.innerHTML = `
+          <div class="p-8 text-center space-y-2 text-muted">
+            <p class="text-sm font-bold">مفيش محادثات لسه</p>
+            <p class="text-xs">اضغط القلم فوق أو افتح بروفايل أي شخص وابعتله رسالة.</p>
+          </div>
+        `;
+        return;
+      }
+      wrap.innerHTML = state.chats.map(c => {
+        const otherUid = (c.participants || []).find(p => p !== myUid) || myUid;
+        const other = getUserInfo(otherUid);
+        const unread = c.unreadFor === myUid;
+        const active = state.activeChatId === c.id;
+        return `
+          <button data-action="open-chat" data-chat="${c.id}" data-uid="${otherUid}"
+            class="w-full p-3.5 flex items-center gap-3 text-right hover:bg-zinc-500/10 transition ${active ? "surface-2" : ""}">
+            <img src="${other.photoURL}" class="w-12 h-12 rounded-full object-cover border border-theme shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm truncate ${unread ? "font-extrabold" : "font-bold"}">${escapeHtml(other.displayName)}</p>
+                <span class="text-[11px] text-muted shrink-0">${timeAgo(c.lastAt)}</span>
+              </div>
+              <p class="text-xs truncate ${unread ? "font-bold text-sky-400" : "text-muted"}">${escapeHtml(c.lastMessage || "")}</p>
+            </div>
+            ${unread ? `<span class="w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0"></span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderChatMainPane() {
+      const pane = document.getElementById("chatMainPane");
+      if (!pane) return;
+
+      if (!state.activeOtherUid) {
+        pane.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3 text-muted">
+            <div class="w-16 h-16 rounded-full border-2 border-theme flex items-center justify-center text-3xl">💌</div>
+            <p class="font-bold text-lg" style="color: var(--text);">رسائلك الخاصة</p>
+            <p class="text-sm max-w-xs">ابعت رسائل فورية وصور لأي شخص على مجتمعنا.</p>
+            <button data-action="open-new-chat" class="brand-grad text-white text-sm font-bold px-5 py-2.5 rounded-xl">ابدأ محادثة</button>
+          </div>
+        `;
+        return;
+      }
+
+      const other = getUserInfo(state.activeOtherUid);
+      pane.innerHTML = `
+        <div class="px-4 py-3 border-b border-theme flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <button data-action="close-chat-mobile" class="md:hidden p-1.5 rounded-lg hover:bg-zinc-500/10">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+            <button data-action="open-profile" data-uid="${other.uid}" class="flex items-center gap-2.5 min-w-0 text-right">
+              <img src="${other.photoURL}" class="w-9 h-9 rounded-full object-cover border border-theme shrink-0" />
+              <div class="min-w-0">
+                <p class="text-sm font-bold truncate flex items-center gap-1">${escapeHtml(other.displayName)} ${other.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}</p>
+                <p class="text-[11px] text-muted font-latin truncate" dir="ltr">@${escapeHtml(other.username)}</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div id="messagesScroll" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+        <form id="dmForm" class="p-3 border-t border-theme flex items-center gap-2 shrink-0">
+          <label class="p-2.5 rounded-xl surface-2 border cursor-pointer hover:border-sky-400 transition shrink-0" title="إرسال صورة">
+            <input id="dmImageInput" type="file" accept="image/*" class="hidden" />
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </label>
+          <input id="dmTextInput" type="text" placeholder="اكتب رسالة..." autocomplete="off"
+            class="flex-1 surface-2 border rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+          <button type="submit" class="brand-grad text-white font-bold text-sm px-4 py-2.5 rounded-2xl shrink-0">إرسال</button>
+        </form>
+      `;
+
+      renderMessagesList();
+
+      document.getElementById("dmForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const input = document.getElementById("dmTextInput");
+        const text = input?.value.trim();
+        if (!text) return;
+        input.value = "";
+        await sendDirectMessage(state.activeOtherUid, { text });
+      });
+
+      document.getElementById("dmImageInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        e.target.value = "";
+        try {
+          toast("جاري ضغط وإرسال الصورة...");
+          const img = await loadImageFromFile(file);
+          const dataUrl = renderCompressedDataUrl(img, { aspect: "orig", maxSide: 720, maxChars: 420000 });
+          await sendDirectMessage(state.activeOtherUid, { imageUrl: dataUrl });
+        } catch (err) {
+          toast(err.message || "تعذر إرسال الصورة", "error");
+        }
+      });
+    }
+
+    function renderMessagesList() {
+      const box = document.getElementById("messagesScroll");
+      if (!box) return;
+      const myUid = state.currentUser?.uid;
+      if (state.activeMessages.length === 0) {
+        box.innerHTML = `<p class="text-center text-xs text-muted py-10">ابدأ المحادثة بسلام حلو 👋</p>`;
+        return;
+      }
+      box.innerHTML = state.activeMessages.map(m => {
+        const mine = m.senderUid === myUid;
+        return `
+          <div class="flex ${mine ? "justify-start" : "justify-end"}">
+            <div class="max-w-[78%] rounded-2xl px-3.5 py-2 space-y-1.5 ${mine ? "bg-sky-500 text-white rounded-br-md" : "surface-2 border rounded-bl-md"}">
+              ${safeUrl(m.imageUrl) ? `<img src="${safeUrl(m.imageUrl)}" class="rounded-xl max-h-64 w-auto object-cover" />` : ""}
+              ${m.text ? `<p class="text-sm whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(m.text)}</p>` : ""}
+              <p class="text-[10px] opacity-70 ${mine ? "text-left" : "text-right"}">${formatClock(m.createdAt)}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function openChatWith(otherUid) {
+      if (!requireAuth()) return;
+      const myUid = state.currentUser.uid;
+      const chatId = [myUid, otherUid].sort().join("__");
+      state.activeChatId = chatId;
+      state.activeOtherUid = otherUid;
+      state.activeMessages = [];
+      state.view = "messages";
+      render();
+
+      if (unsubMessages) { unsubMessages(); unsubMessages = null; }
+      unsubMessages = onSnapshot(
+        query(collection(db, "chats", chatId, "messages"), orderBy("createdAt", "asc"), limit(120)),
+        (snap) => {
+          state.activeMessages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderMessagesList();
+        },
+        (err) => console.error("Messages listener:", err)
+      );
+
+      // Clear unread indicator
+      const existing = state.chats.find(c => c.id === chatId);
+      if (existing && existing.unreadFor === myUid) {
+        updateDoc(doc(db, "chats", chatId), { unreadFor: "" }).catch(() => {});
+      }
+    }
+
+    async function sendDirectMessage(otherUid, { text = "", imageUrl = "" } = {}) {
+      if (!requireAuth()) return;
+      if (!text && !imageUrl) return;
+      const myUid = state.currentUser.uid;
+      const chatId = [myUid, otherUid].sort().join("__");
+      try {
+        await setDoc(doc(db, "chats", chatId), {
+          participants: [myUid, otherUid].sort(),
+          lastMessage: text ? text.slice(0, 80) : "📷 صورة",
+          lastAt: serverTimestamp(),
+          lastSender: myUid,
+          unreadFor: otherUid
+        }, { merge: true });
+
+        await addDoc(collection(db, "chats", chatId, "messages"), {
+          text,
+          imageUrl,
+          senderUid: myUid,
+          createdAt: serverTimestamp()
+        });
+      } catch (err) {
+        toast("تعذر الإرسال: " + err.message, "error");
+      }
+    }
+
+    // ========= Modals =========
+    function openAuthModal(message) {
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-sm p-6 text-center space-y-4 shadow-2xl">
+            <div class="w-14 h-14 mx-auto rounded-2xl brand-grad flex items-center justify-center text-white text-2xl shadow-lg">✨</div>
+            <h3 class="text-lg font-extrabold">انضم لمجتمعنا</h3>
+            <p class="text-sm text-muted">${escapeHtml(message)}</p>
+            <button data-action="login" class="w-full brand-grad text-white font-bold py-3 rounded-xl shadow-lg">تسجيل الدخول بـ Google</button>
+            <button data-action="close-modal" class="w-full text-sm text-muted hover:underline py-1">لاحقاً</button>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+    }
+
+    function openConfirmModal(title, message) {
+      return new Promise((resolve) => {
+        const prev = modalRoot.innerHTML;
+        const overlay = document.createElement("div");
+        overlay.className = "fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4";
+        overlay.innerHTML = `
+          <div class="modal-anim surface border rounded-3xl w-full max-w-xs p-5 text-center space-y-4 shadow-2xl">
+            <h3 class="font-extrabold text-base">${escapeHtml(title)}</h3>
+            <p class="text-sm text-muted">${escapeHtml(message)}</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="cfmYes" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl text-sm">تأكيد</button>
+              <button id="cfmNo" class="surface-2 border font-bold py-2.5 rounded-xl text-sm">إلغاء</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(overlay);
+        overlay.querySelector("#cfmYes").onclick = () => { overlay.remove(); resolve(true); };
+        overlay.querySelector("#cfmNo").onclick = () => { overlay.remove(); resolve(false); };
+      });
+    }
+
+    function openCreatePostModal() {
+      if (!requireAuth("سجّل دخولك الأول عشان تنشر منشورات جديدة")) return;
+      state.createDraft = {
+        mode: "photo", imageDataUrl: "", imageSource: null,
+        filter: "none", aspect: "square", gradient: 1, caption: "", location: ""
+      };
+      renderCreatePostModal();
+    }
+
+    function renderCreatePostModal() {
+      const d = state.createDraft;
+      const curFilter = FILTERS.find(f => f.id === d.filter) || FILTERS[0];
+      const aspectClass = d.aspect === "square" ? "aspect-square" : d.aspect === "portrait" ? "aspect-[4/5]" : "max-h-80";
+
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
+            <div class="sticky top-0 surface border-b border-theme px-5 py-3.5 flex items-center justify-between z-10">
+              <h3 class="font-extrabold text-base">إنشاء منشور جديد</h3>
+              <button data-action="close-modal" class="p-1.5 rounded-lg hover:bg-zinc-500/10">✕</button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+              <!-- Mode Switch -->
+              <div class="grid grid-cols-2 surface-2 border rounded-2xl p-1">
+                <button id="cpModePhoto" class="py-2 rounded-xl text-sm font-bold transition ${d.mode === "photo" ? "surface border shadow-sm" : "text-muted"}">📷 صورة + فلتر</button>
+                <button id="cpModeCard" class="py-2 rounded-xl text-sm font-bold transition ${d.mode === "card" ? "surface border shadow-sm" : "text-muted"}">🎨 بطاقة نصية</button>
+              </div>
+
+              ${d.mode === "photo" ? `
+                <!-- Photo Upload & Preview -->
+                <div class="space-y-3">
+                  ${d.imageSource ? `
+                    <div class="bg-black rounded-2xl overflow-hidden flex items-center justify-center max-h-80 mx-auto">
+                      <img src="${d.imageDataUrl}" class="${aspectClass} w-full object-cover" style="filter: ${curFilter.css};" alt="معاينة" />
+                    </div>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                      <div class="flex items-center gap-1.5">
+                        ${[["square", "مربع 1:1"], ["portrait", "طولي 4:5"], ["orig", "أصلي"]].map(([a, lbl]) => `
+                          <button data-cp-aspect="${a}" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${d.aspect === a ? "bg-sky-500 text-white border-sky-500" : "surface-2"}">${lbl}</button>
+                        `).join("")}
+                      </div>
+                      <label class="text-xs font-bold text-sky-400 cursor-pointer hover:underline">
+                        تغيير الصورة
+                        <input id="cpFileInput" type="file" accept="image/*" class="hidden" />
+                      </label>
+                    </div>
+                    <!-- Filters Strip -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                      ${FILTERS.map(f => `
+                        <button data-cp-filter="${f.id}" class="shrink-0 flex flex-col items-center gap-1">
+                          <img src="${d.imageDataUrl}" class="w-14 h-14 rounded-xl object-cover border-2 ${d.filter === f.id ? "border-sky-400" : "border-transparent"}" style="filter: ${f.css};" />
+                          <span class="text-[11px] font-bold ${d.filter === f.id ? "text-sky-400" : "text-muted"}">${f.label}</span>
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : `
+                    <label class="block border-2 border-dashed border-theme hover:border-sky-500 rounded-2xl p-8 text-center cursor-pointer transition space-y-2">
+                      <input id="cpFileInput" type="file" accept="image/*" class="hidden" />
+                      <div class="text-4xl">🖼️</div>
+                      <p class="font-bold text-sm">اختار صورة من جهازك</p>
+                      <p class="text-xs text-muted">هتتضغط تلقائياً بأعلى جودة مناسبة وتتنشر فوراً</p>
+                    </label>
+                    <input id="cpUrlInput" type="url" placeholder="أو الصق رابط صورة مباشر (https://...)"
+                      class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-sky-500" dir="ltr" />
+                  `}
+                </div>
+              ` : `
+                <!-- Gradient Card Preview -->
+                <div class="${GRADIENTS[d.gradient]} rounded-2xl min-h-[200px] p-6 flex items-center justify-center text-white text-center shadow-inner">
+                  <textarea id="cpCardText" rows="4" placeholder="اكتب خاطرة، بيت شعر، أو فكرة هنا..."
+                    class="w-full bg-transparent text-center text-xl font-bold placeholder-white/60 focus:outline-none resize-none">${escapeHtml(d.caption)}</textarea>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                  ${GRADIENTS.map((g, i) => `
+                    <button data-cp-grad="${i}" class="w-9 h-9 rounded-full ${g} shrink-0 border-2 ${d.gradient === i ? "border-white scale-110" : "border-transparent"} transition"></button>
+                  `).join("")}
+                </div>
+              `}
+
+              ${d.mode === "photo" ? `
+                <textarea id="cpCaption" rows="3" placeholder="اكتب وصفاً... تقدر تضيف #هاشتاج أو @منشن"
+                  class="w-full surface-2 border rounded-2xl p-3 text-sm focus:outline-none focus:border-sky-500 resize-none">${escapeHtml(d.caption)}</textarea>
+              ` : ""}
+
+              <!-- Quick Emoji Bar -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${EMOJIS.map(em => `<button type="button" data-cp-emoji="${em}" class="px-2 py-1 rounded-lg hover:bg-zinc-500/15 text-lg shrink-0">${em}</button>`).join("")}
+              </div>
+
+              <input id="cpLocation" type="text" value="${escapeHtml(d.location)}" placeholder="📍 الموقع (اختياري، مثلاً: القاهرة، الطور...)"
+                class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+
+              <button id="cpPublishBtn" class="w-full brand-grad text-white font-bold py-3 rounded-2xl shadow-lg hover:opacity-95 transition">
+                نشر الآن 🚀
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+
+      modalRoot.querySelector("#cpModePhoto")?.addEventListener("click", () => {
+        syncCreateTextFields();
+        state.createDraft.mode = "photo";
+        renderCreatePostModal();
+      });
+      modalRoot.querySelector("#cpModeCard")?.addEventListener("click", () => {
+        syncCreateTextFields();
+        state.createDraft.mode = "card";
+        renderCreatePostModal();
+      });
+
+      modalRoot.querySelector("#cpFileInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        syncCreateTextFields();
+        try {
+          const img = await loadImageFromFile(file);
+          state.createDraft.imageSource = img;
+          state.createDraft.imageDataUrl = renderCompressedDataUrl(img, { aspect: state.createDraft.aspect, filterId: "none", maxSide: 960, maxChars: 560000 });
+          renderCreatePostModal();
+        } catch (err) {
+          toast(err.message, "error");
+        }
+      });
+
+      modalRoot.querySelectorAll("[data-cp-aspect]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          syncCreateTextFields();
+          state.createDraft.aspect = btn.dataset.cpAspect;
+          if (state.createDraft.imageSource) {
+            state.createDraft.imageDataUrl = renderCompressedDataUrl(state.createDraft.imageSource, {
+              aspect: state.createDraft.aspect, filterId: "none", maxSide: 960, maxChars: 560000
+            });
+          }
+          renderCreatePostModal();
+        });
+      });
+
+      modalRoot.querySelectorAll("[data-cp-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          syncCreateTextFields();
+          state.createDraft.filter = btn.dataset.cpFilter;
+          renderCreatePostModal();
+        });
+      });
+
+      modalRoot.querySelectorAll("[data-cp-grad]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          syncCreateTextFields();
+          state.createDraft.gradient = Number(btn.dataset.cpGrad);
+          renderCreatePostModal();
+        });
+      });
+
+      modalRoot.querySelectorAll("[data-cp-emoji]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = modalRoot.querySelector("#cpCaption") || modalRoot.querySelector("#cpCardText");
+          if (target) {
+            target.value += btn.dataset.cpEmoji;
+            state.createDraft.caption = target.value;
+            target.focus();
+          }
+        });
+      });
+
+      modalRoot.querySelector("#cpPublishBtn")?.addEventListener("click", publishNewPost);
+    }
+
+    function syncCreateTextFields() {
+      const cap = modalRoot.querySelector("#cpCaption") || modalRoot.querySelector("#cpCardText");
+      const loc = modalRoot.querySelector("#cpLocation");
+      if (cap) state.createDraft.caption = cap.value;
+      if (loc) state.createDraft.location = loc.value;
+    }
+
+    async function publishNewPost() {
+      if (!requireAuth()) return;
+      syncCreateTextFields();
+      const d = state.createDraft;
+      const btn = modalRoot.querySelector("#cpPublishBtn");
+      const urlInputVal = modalRoot.querySelector("#cpUrlInput")?.value.trim() || "";
+
+      let finalImageUrl = "";
+      if (d.mode === "photo") {
+        if (d.imageSource) {
+          try {
+            finalImageUrl = renderCompressedDataUrl(d.imageSource, {
+              aspect: d.aspect, filterId: d.filter, maxSide: 960, maxChars: 560000
+            });
+          } catch (err) {
+            toast(err.message, "error");
+            return;
+          }
+        } else if (urlInputVal && /^https?:\/\//i.test(urlInputVal)) {
+          finalImageUrl = urlInputVal;
+        } else {
+          toast("اختار صورة الأول أو حوّل لبطاقة نصية", "error");
+          return;
+        }
+      } else if (!d.caption.trim()) {
+        toast("اكتب نص المنشور الأول", "error");
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = "جاري النشر..."; }
+      try {
+        const me = getUserInfo(state.currentUser.uid, { authorName: state.currentUser.displayName, authorPhoto: state.currentUser.photoURL });
+        const ref = await addDoc(collection(db, "posts"), {
+          text: d.caption.trim(),
+          location: d.location.trim(),
+          imageUrl: finalImageUrl,
+          cardGradient: d.mode === "card" ? GRADIENTS[d.gradient] : "",
+          authorUid: state.currentUser.uid,
+          authorName: me.displayName,
+          authorPhoto: me.photoURL,
+          likes: [],
+          commentsCount: 0,
+          createdAt: serverTimestamp()
+        });
+
+        // Notify mentioned users
+        const mentions = d.caption.match(/@([a-zA-Z0-9_.]{3,28})/g) || [];
+        for (const m of [...new Set(mentions)]) {
+          const handle = m.slice(1).toLowerCase();
+          const target = [...state.users.values()].find(u => (u.username || "").toLowerCase() === handle);
+          if (target) sendNotification(target.uid, { type: "mention", postId: ref.id, text: d.caption });
+        }
+
+        closeModal();
+        state.view = "home";
+        state.feedMode = "all";
+        render();
+        toast("تم نشر منشورك بنجاح 🎉", "success");
+      } catch (err) {
+        toast("حصل خطأ في النشر: " + err.message, "error");
+        if (btn) { btn.disabled = false; btn.textContent = "نشر الآن 🚀"; }
+      }
+    }
+
+    // ========= Edit Post Caption Modal =========
+    function openEditPostModal(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || post.authorUid !== state.currentUser?.uid) return;
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-md p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold">تعديل المنشور</h3>
+              <button data-action="close-modal" class="p-1.5 rounded-lg hover:bg-zinc-500/10">✕</button>
+            </div>
+            <textarea id="editPostText" rows="4" class="w-full surface-2 border rounded-2xl p-3 text-sm focus:outline-none focus:border-sky-500 resize-none">${escapeHtml(post.text || "")}</textarea>
+            <input id="editPostLoc" type="text" value="${escapeHtml(post.location || "")}" placeholder="الموقع (اختياري)"
+              class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+            <button id="saveEditPostBtn" class="w-full brand-grad text-white font-bold py-2.5 rounded-xl">حفظ التعديلات</button>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+      modalRoot.querySelector("#saveEditPostBtn").onclick = async () => {
+        const text = modalRoot.querySelector("#editPostText").value.trim();
+        const location = modalRoot.querySelector("#editPostLoc").value.trim();
+        if (!post.imageUrl && !text) { toast("المنشور النصي لا يمكن أن يكون فارغاً", "error"); return; }
+        try {
+          await updateDoc(doc(db, "posts", postId), { text, location });
+          closeModal();
+          toast("تم تحديث المنشور ✨", "success");
+        } catch (err) { toast("خطأ: " + err.message, "error"); }
+      };
+    }
+
+    // ========= Post Detail & Comments Modal =========
+    async function openPostModal(postId) {
+      let post = state.posts.find(p => p.id === postId);
+      if (!post) {
+        try {
+          const snap = await getDoc(doc(db, "posts", postId));
+          if (!snap.exists()) { toast("المنشور غير موجود أو تم حذفه", "error"); return; }
+          post = { id: snap.id, ...snap.data() };
+        } catch (err) {
+          toast("تعذر فتح المنشور", "error");
+          return;
+        }
+      }
+
+      state.activePostId = postId;
+      state.activeComments = [];
+      renderPostModalContent(post);
+
+      if (unsubComments) { unsubComments(); unsubComments = null; }
+      unsubComments = onSnapshot(
+        query(collection(db, "posts", postId, "comments"), orderBy("createdAt", "asc"), limit(100)),
+        (snap) => {
+          state.activeComments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderActiveCommentsList(post);
+        },
+        (err) => console.error("Comments listener:", err)
+      );
+    }
+
+    function refreshOpenPostHeader() {
+      const post = state.posts.find(p => p.id === state.activePostId);
+      if (!post) return;
+      const likesBtn = modalRoot.querySelector("#modalLikeCount");
+      const likeSvg = modalRoot.querySelector("#modalLikeSvg");
+      const likeBtn = modalRoot.querySelector("#modalLikeBtn");
+      const likes = post.likes || [];
+      const isLiked = state.currentUser && likes.includes(state.currentUser.uid);
+      if (likesBtn) likesBtn.textContent = `${likes.length.toLocaleString("ar-EG")} إعجاب`;
+      if (likeSvg) likeSvg.setAttribute("fill", isLiked ? "currentColor" : "none");
+      if (likeBtn) likeBtn.classList.toggle("text-rose-500", Boolean(isLiked));
+    }
+
+    function renderPostModalContent(post) {
+      const author = getUserInfo(post.authorUid, post);
+      const hasImage = Boolean(safeUrl(post.imageUrl));
+      const grad = GRADIENTS.includes(post.cardGradient) ? post.cardGradient : "card-bg-0";
+      const likes = post.likes || [];
+      const isLiked = state.currentUser && likes.includes(state.currentUser.uid);
+
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-hidden grid grid-cols-1 md:grid-cols-[1.15fr_1fr] shadow-2xl">
+            <!-- Media Side -->
+            <div class="bg-black flex items-center justify-center max-h-[45vh] md:max-h-[92vh] overflow-hidden relative">
+              ${hasImage
+                ? `<img src="${safeUrl(post.imageUrl)}" class="w-full h-full max-h-[45vh] md:max-h-[92vh] object-contain" alt="منشور" />`
+                : `<div class="${grad} w-full h-full min-h-[220px] p-8 flex items-center justify-center text-white text-center">
+                    <p class="text-xl font-bold leading-relaxed whitespace-pre-wrap">${formatRichText(post.text)}</p>
+                  </div>`
+              }
+              <button data-action="close-modal" class="md:hidden absolute top-3 left-3 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center">✕</button>
+            </div>
+
+            <!-- Details & Comments Side -->
+            <div class="flex flex-col max-h-[47vh] md:max-h-[92vh]">
+              <div class="p-3.5 border-b border-theme flex items-center justify-between shrink-0">
+                <button data-action="open-profile" data-uid="${post.authorUid}" class="flex items-center gap-2.5 text-right min-w-0">
+                  <img src="${author.photoURL}" class="w-9 h-9 rounded-full object-cover border border-theme shrink-0" />
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold truncate flex items-center gap-1">${escapeHtml(author.displayName)} ${author.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}</p>
+                    <p class="text-[11px] text-muted">${timeAgo(post.createdAt)}</p>
+                  </div>
+                </button>
+                <button data-action="close-modal" class="hidden md:flex p-1.5 rounded-lg hover:bg-zinc-500/10">✕</button>
+              </div>
+
+              <div id="modalCommentsScroll" class="flex-1 overflow-y-auto p-3.5 space-y-3">
+                ${hasImage && post.text ? `
+                  <div class="flex gap-2.5 pb-3 border-b border-theme">
+                    <img src="${author.photoURL}" class="w-8 h-8 rounded-full object-cover border border-theme shrink-0" />
+                    <p class="text-sm leading-relaxed whitespace-pre-wrap"><span class="font-bold ml-1">${escapeHtml(author.displayName)}</span>${formatRichText(post.text)}</p>
+                  </div>
+                ` : ""}
+                <div id="modalCommentsList" class="space-y-3 text-sm">
+                  <p class="text-center text-xs text-muted py-4">جاري تحميل التعليقات...</p>
+                </div>
+              </div>
+
+              <!-- Quick Actions -->
+              <div class="px-3.5 pt-2.5 pb-1 border-t border-theme flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                  <button id="modalLikeBtn" data-action="toggle-like" data-post="${post.id}" class="${isLiked ? "text-rose-500" : ""}">
+                    <svg id="modalLikeSvg" class="w-6 h-6" viewBox="0 0 24 24" fill="${isLiked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                  <button id="modalLikeCount" data-action="show-likes" data-post="${post.id}" class="text-xs font-bold hover:underline">${likes.length.toLocaleString("ar-EG")} إعجاب</button>
+                </div>
+                <button data-action="share-post" data-post="${post.id}" class="text-xs text-sky-400 font-bold hover:underline">مشاركة</button>
+              </div>
+
+              <!-- Add Comment Form -->
+              <form id="commentForm" class="p-3 flex items-center gap-2 shrink-0">
+                <input id="commentInput" type="text" placeholder="اكتب تعليقاً..." autocomplete="off"
+                  class="flex-1 surface-2 border rounded-2xl px-3.5 py-2 text-sm focus:outline-none focus:border-sky-500" />
+                <button type="submit" class="text-sm font-extrabold text-sky-400 hover:text-sky-300 px-2 shrink-0">نشر</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+
+      modalRoot.querySelector("#commentForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!requireAuth()) return;
+        const input = modalRoot.querySelector("#commentInput");
+        const text = input?.value.trim();
+        if (!text) return;
+        input.value = "";
+        try {
+          await addDoc(collection(db, "posts", post.id, "comments"), {
+            text,
+            authorUid: state.currentUser.uid,
+            authorName: state.currentUser.displayName || "مستخدم",
+            authorPhoto: state.currentUser.photoURL || "",
+            likes: [],
+            createdAt: serverTimestamp()
+          });
+          await updateDoc(doc(db, "posts", post.id), { commentsCount: increment(1) }).catch(() => {});
+          sendNotification(post.authorUid, { type: "comment", postId: post.id, text });
+        } catch (err) {
+          toast("خطأ في إضافة التعليق: " + err.message, "error");
+        }
+      });
+    }
+
+    function renderActiveCommentsList(post) {
+      const list = modalRoot.querySelector("#modalCommentsList");
+      if (!list) return;
+      const myUid = state.currentUser?.uid;
+      if (state.activeComments.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-muted py-6">لا توجد تعليقات بعد. كن أول من يعلّق!</p>`;
+        return;
+      }
+      list.innerHTML = state.activeComments.map(c => {
+        const ca = getUserInfo(c.authorUid, c);
+        const cLikes = c.likes || [];
+        const liked = myUid && cLikes.includes(myUid);
+        const canDel = myUid && (myUid === c.authorUid || myUid === post.authorUid);
+        return `
+          <div class="flex items-start gap-2.5">
+            <button data-action="open-profile" data-uid="${c.authorUid}" class="shrink-0">
+              <img src="${ca.photoURL}" class="w-8 h-8 rounded-full object-cover border border-theme" />
+            </button>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm leading-snug break-words">
+                <button data-action="open-profile" data-uid="${c.authorUid}" class="font-bold hover:underline ml-1">${escapeHtml(ca.displayName)}</button>
+                ${ca.verified ? verifiedBadgeHtml("w-3 h-3 ml-1") : ""}${formatRichText(c.text)}
+              </p>
+              <div class="flex items-center gap-3 mt-1 text-[11px] text-muted">
+                <span>${timeAgo(c.createdAt)}</span>
+                ${cLikes.length > 0 ? `<span>${cLikes.length} إعجاب</span>` : ""}
+                ${canDel ? `<button data-del-comment="${c.id}" class="text-rose-400 hover:underline">حذف</button>` : ""}
+              </div>
+            </div>
+            <button data-like-comment="${c.id}" class="shrink-0 p-1 ${liked ? "text-rose-500" : "text-muted hover:text-rose-400"}">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="${liked ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-like-comment]").forEach(btn => {
+        btn.onclick = async () => {
+          if (!requireAuth()) return;
+          const cid = btn.dataset.likeComment;
+          const cObj = state.activeComments.find(x => x.id === cid);
+          if (!cObj) return;
+          const liked = (cObj.likes || []).includes(state.currentUser.uid);
+          await updateDoc(doc(db, "posts", post.id, "comments", cid), {
+            likes: liked ? arrayRemove(state.currentUser.uid) : arrayUnion(state.currentUser.uid)
+          }).catch(() => {});
+        };
+      });
+
+      list.querySelectorAll("[data-del-comment]").forEach(btn => {
+        btn.onclick = async () => {
+          const cid = btn.dataset.delComment;
+          await deleteDoc(doc(db, "posts", post.id, "comments", cid)).catch(() => {});
+          await updateDoc(doc(db, "posts", post.id), { commentsCount: increment(-1) }).catch(() => {});
+        };
+      });
+    }
+
+    // ========= Stories Create & Viewer =========
+    function openStoryCreateModal() {
+      if (!requireAuth("سجّل دخولك الأول عشان تضيف قصة")) return;
+      state.storyDraft = { mode: "photo", imageDataUrl: "", imageSource: null, gradient: 6, text: "" };
+      renderStoryCreateModal();
+    }
+
+    function renderStoryCreateModal() {
+      const sd = state.storyDraft;
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between">
+              <h3 class="font-extrabold">إضافة قصة (24 ساعة)</h3>
+              <button data-action="close-modal" class="p-1.5 rounded-lg hover:bg-zinc-500/10">✕</button>
+            </div>
+            <div class="p-4 space-y-4">
+              <div class="grid grid-cols-2 surface-2 border rounded-2xl p-1">
+                <button id="stModePhoto" class="py-1.5 rounded-xl text-xs font-bold ${sd.mode === "photo" ? "surface border" : "text-muted"}">📷 صورة</button>
+                <button id="stModeText" class="py-1.5 rounded-xl text-xs font-bold ${sd.mode === "text" ? "surface border" : "text-muted"}">🎨 قصة نصية</button>
+              </div>
+
+              ${sd.mode === "photo" ? `
+                ${sd.imageDataUrl ? `
+                  <div class="relative rounded-2xl overflow-hidden bg-black aspect-[9/14] max-h-80 mx-auto">
+                    <img src="${sd.imageDataUrl}" class="w-full h-full object-cover" />
+                    <label class="absolute top-2 left-2 px-3 py-1 rounded-full bg-black/60 text-white text-xs cursor-pointer">
+                      تغيير
+                      <input id="stFileInput" type="file" accept="image/*" class="hidden" />
+                    </label>
+                  </div>
+                ` : `
+                  <label class="block border-2 border-dashed border-theme hover:border-pink-500 rounded-2xl p-10 text-center cursor-pointer transition space-y-2">
+                    <input id="stFileInput" type="file" accept="image/*" class="hidden" />
+                    <div class="text-4xl">✨</div>
+                    <p class="font-bold text-sm">اختار صورة للستوري</p>
+                  </label>
+                `}
+                <input id="stTextInput" type="text" value="${escapeHtml(sd.text)}" placeholder="تعليق قصير على الستوري (اختياري)..."
+                  class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-pink-500" />
+              ` : `
+                <div class="${GRADIENTS[sd.gradient]} rounded-2xl h-72 p-6 flex items-center justify-center text-white text-center">
+                  <textarea id="stTextInput" rows="4" placeholder="اكتب قصتك..."
+                    class="w-full bg-transparent text-center text-2xl font-bold placeholder-white/60 focus:outline-none resize-none">${escapeHtml(sd.text)}</textarea>
+                </div>
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  ${GRADIENTS.map((g, i) => `
+                    <button data-st-grad="${i}" class="w-8 h-8 rounded-full ${g} shrink-0 border-2 ${sd.gradient === i ? "border-white scale-110" : "border-transparent"}"></button>
+                  `).join("")}
+                </div>
+              `}
+
+              <button id="stPublishBtn" class="w-full brand-grad text-white font-bold py-3 rounded-2xl shadow-lg">نشر القصة</button>
+            </div>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+
+      modalRoot.querySelector("#stModePhoto")?.addEventListener("click", () => {
+        sd.text = modalRoot.querySelector("#stTextInput")?.value || "";
+        sd.mode = "photo"; renderStoryCreateModal();
+      });
+      modalRoot.querySelector("#stModeText")?.addEventListener("click", () => {
+        sd.text = modalRoot.querySelector("#stTextInput")?.value || "";
+        sd.mode = "text"; renderStoryCreateModal();
+      });
+      modalRoot.querySelector("#stFileInput")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        sd.text = modalRoot.querySelector("#stTextInput")?.value || "";
+        try {
+          const img = await loadImageFromFile(file);
+          sd.imageSource = img;
+          sd.imageDataUrl = renderCompressedDataUrl(img, { aspect: "story", maxSide: 900, maxChars: 520000 });
+          renderStoryCreateModal();
+        } catch (err) { toast(err.message, "error"); }
+      });
+      modalRoot.querySelectorAll("[data-st-grad]").forEach(btn => {
+        btn.onclick = () => {
+          sd.text = modalRoot.querySelector("#stTextInput")?.value || "";
+          sd.gradient = Number(btn.dataset.stGrad);
+          renderStoryCreateModal();
+        };
+      });
+      modalRoot.querySelector("#stPublishBtn").onclick = async () => {
+        const text = modalRoot.querySelector("#stTextInput")?.value.trim() || "";
+        if (sd.mode === "photo" && !sd.imageDataUrl) { toast("اختار صورة الأول", "error"); return; }
+        if (sd.mode === "text" && !text) { toast("اكتب نص القصة الأول", "error"); return; }
+        const btn = modalRoot.querySelector("#stPublishBtn");
+        btn.disabled = true; btn.textContent = "جاري النشر...";
+        try {
+          await addDoc(collection(db, "stories"), {
+            authorUid: state.currentUser.uid,
+            authorName: state.currentUser.displayName || "مستخدم",
+            authorPhoto: state.currentUser.photoURL || "",
+            imageUrl: sd.mode === "photo" ? sd.imageDataUrl : "",
+            cardGradient: sd.mode === "text" ? GRADIENTS[sd.gradient] : "",
+            text,
+            viewers: [state.currentUser.uid],
+            createdAt: serverTimestamp()
+          });
+          closeModal();
+          toast("تم نشر قصتك ✨", "success");
+        } catch (err) {
+          toast("تعذر نشر القصة: " + err.message, "error");
+          btn.disabled = false; btn.textContent = "نشر القصة";
+        }
+      };
+    }
+
+    function stopStoryTimer() {
+      if (state.storyViewer.timer) {
+        clearInterval(state.storyViewer.timer);
+        state.storyViewer.timer = null;
+      }
+    }
+
+    function openStoryViewer(groupIdx, storyIdx = 0) {
+      if (!state.storyGroups[groupIdx]) return;
+      state.storyViewer = { open: true, groupIdx, storyIdx, timer: null, paused: false, progress: 0 };
+      renderStoryViewer();
+    }
+
+    function renderStoryViewer() {
+      stopStoryTimer();
+      const sv = state.storyViewer;
+      const group = state.storyGroups[sv.groupIdx];
+      if (!group || !group.stories[sv.storyIdx]) { closeModal(); return; }
+      const story = group.stories[sv.storyIdx];
+      const author = getUserInfo(story.authorUid, story);
+      const isOwner = state.currentUser?.uid === story.authorUid;
+      const grad = GRADIENTS.includes(story.cardGradient) ? story.cardGradient : "card-bg-6";
+
+      // Mark seen
+      if (state.currentUser && !(story.viewers || []).includes(state.currentUser.uid)) {
+        updateDoc(doc(db, "stories", story.id), { viewers: arrayUnion(state.currentUser.uid) }).catch(() => {});
+      }
+
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-[60] bg-black flex items-center justify-center">
+          <div class="relative w-full max-w-md h-full sm:h-[90vh] sm:rounded-3xl overflow-hidden bg-zinc-950 flex flex-col shadow-2xl">
+            <!-- Progress Bars -->
+            <div class="absolute top-3 left-3 right-3 z-20 flex gap-1">
+              ${group.stories.map((_, i) => `
+                <div class="h-1 flex-1 rounded-full bg-white/30 overflow-hidden">
+                  <div data-st-bar="${i}" class="h-full bg-white transition-all duration-75" style="width: ${i < sv.storyIdx ? "100%" : "0%"};"></div>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- Header -->
+            <div class="absolute top-6 left-3 right-3 z-20 flex items-center justify-between text-white">
+              <button data-action="open-profile" data-uid="${story.authorUid}" class="flex items-center gap-2.5 text-right">
+                <img src="${author.photoURL}" class="w-9 h-9 rounded-full object-cover border border-white/50" />
+                <div>
+                  <p class="text-sm font-bold leading-tight">${escapeHtml(author.displayName)}</p>
+                  <p class="text-[11px] opacity-80">${timeAgo(story.createdAt)}</p>
+                </div>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button id="stPauseBtn" class="w-8 h-8 rounded-full bg-black/40 flex items-center justify-center text-xs">⏸</button>
+                ${isOwner ? `<button id="stDelBtn" class="w-8 h-8 rounded-full bg-rose-500/80 flex items-center justify-center text-xs" title="حذف القصة">🗑</button>` : ""}
+                <button data-action="close-modal" class="w-8 h-8 rounded-full bg-black/40 flex items-center justify-center">✕</button>
+              </div>
+            </div>
+
+            <!-- Media Content -->
+            <div class="flex-1 relative flex items-center justify-center ${story.imageUrl ? "bg-black" : grad}">
+              ${safeUrl(story.imageUrl)
+                ? `<img src="${safeUrl(story.imageUrl)}" class="w-full h-full object-contain" alt="قصة" />`
+                : `<p class="text-2xl font-bold text-white px-8 text-center leading-relaxed whitespace-pre-wrap">${escapeHtml(story.text)}</p>`
+              }
+              ${story.imageUrl && story.text ? `
+                <div class="absolute bottom-20 left-4 right-4 bg-black/55 backdrop-blur text-white text-sm font-semibold px-4 py-2.5 rounded-2xl text-center">
+                  ${escapeHtml(story.text)}
+                </div>
+              ` : ""}
+
+              <!-- Tap Zones (Prev right / Next left in RTL) -->
+              <button id="stPrevZone" class="absolute inset-y-16 right-0 w-1/3 z-10" aria-label="السابق"></button>
+              <button id="stNextZone" class="absolute inset-y-16 left-0 w-1/3 z-10" aria-label="التالي"></button>
+            </div>
+
+            <!-- Footer -->
+            <div class="p-3 bg-black/80 backdrop-blur flex items-center gap-2 z-20">
+              ${isOwner ? `
+                <p class="text-white/80 text-xs font-bold flex-1 text-center py-1.5">👁 ${(story.viewers || []).length.toLocaleString("ar-EG")} مشاهدة</p>
+              ` : `
+                <form id="stReplyForm" class="flex-1 flex items-center gap-2">
+                  <input id="stReplyInput" type="text" placeholder="رد برسالة على ${escapeHtml(author.displayName.split(" ")[0])}..."
+                    class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/60 rounded-full px-4 py-2 text-sm focus:outline-none" />
+                  <button type="submit" class="px-4 py-2 rounded-full brand-grad text-white text-xs font-bold">إرسال</button>
+                </form>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+
+      const nextStory = () => {
+        if (sv.storyIdx + 1 < group.stories.length) {
+          sv.storyIdx++; sv.progress = 0; renderStoryViewer();
+        } else if (sv.groupIdx + 1 < state.storyGroups.length) {
+          sv.groupIdx++; sv.storyIdx = 0; sv.progress = 0; renderStoryViewer();
+        } else {
+          closeModal();
+        }
+      };
+      const prevStory = () => {
+        if (sv.storyIdx > 0) {
+          sv.storyIdx--; sv.progress = 0; renderStoryViewer();
+        } else if (sv.groupIdx > 0) {
+          sv.groupIdx--; sv.storyIdx = 0; sv.progress = 0; renderStoryViewer();
+        }
+      };
+
+      modalRoot.querySelector("#stNextZone").onclick = nextStory;
+      modalRoot.querySelector("#stPrevZone").onclick = prevStory;
+      modalRoot.querySelector("#stPauseBtn").onclick = (e) => {
+        sv.paused = !sv.paused;
+        e.currentTarget.textContent = sv.paused ? "▶" : "⏸";
+      };
+      modalRoot.querySelector("#stDelBtn")?.addEventListener("click", async () => {
+        stopStoryTimer();
+        await deleteDoc(doc(db, "stories", story.id)).catch(() => {});
+        toast("تم حذف القصة");
+        closeModal();
+      });
+      modalRoot.querySelector("#stReplyInput")?.addEventListener("focus", () => { sv.paused = true; });
+      modalRoot.querySelector("#stReplyForm")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!requireAuth()) return;
+        const txt = modalRoot.querySelector("#stReplyInput").value.trim();
+        if (!txt) return;
+        await sendDirectMessage(story.authorUid, { text: `رد على قصتك: ${txt}` });
+        toast("تم إرسال ردك في الخاص 💌", "success");
+        closeModal();
+      });
+
+      sv.progress = 0;
+      const bar = modalRoot.querySelector(`[data-st-bar="${sv.storyIdx}"]`);
+      sv.timer = setInterval(() => {
+        if (sv.paused) return;
+        sv.progress += 2; // ~5 seconds total (50 ticks * 100ms)
+        if (bar) bar.style.width = `${Math.min(100, sv.progress)}%`;
+        if (sv.progress >= 100) nextStory();
+      }, 100);
+    }
+
+    // ========= Edit Profile Modal =========
+    function openEditProfileModal() {
+      if (!requireAuth()) return;
+      const me = getUserInfo(state.currentUser.uid);
+      let newAvatarDataUrl = "";
+
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base">تعديل الملف الشخصي</h3>
+              <button data-action="close-modal" class="p-1.5 rounded-lg hover:bg-zinc-500/10">✕</button>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <img id="epAvatarPreview" src="${me.photoURL}" class="w-24 h-24 rounded-full object-cover border-2 border-sky-500" />
+              <label class="text-xs font-bold text-sky-400 cursor-pointer hover:underline">
+                تغيير صورة الحساب
+                <input id="epAvatarInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label class="text-xs text-muted font-bold block mb-1">الاسم الظاهر</label>
+                <input id="epName" type="text" value="${escapeHtml(me.displayName)}" maxlength="40"
+                  class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="text-xs text-muted font-bold block mb-1">اسم المستخدم (@username)</label>
+                <input id="epHandle" type="text" value="${escapeHtml(me.username)}" maxlength="24" dir="ltr"
+                  class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm font-latin focus:outline-none focus:border-sky-500" />
+              </div>
+              <div>
+                <label class="text-xs text-muted font-bold block mb-1">النبذة التعريفية (Bio)</label>
+                <textarea id="epBio" rows="3" maxlength="200"
+                  class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-sky-500 resize-none">${escapeHtml(me.bio)}</textarea>
+              </div>
+              <div>
+                <label class="text-xs text-muted font-bold block mb-1">رابط موقعك (اختياري)</label>
+                <input id="epWeb" type="text" value="${escapeHtml(me.website)}" placeholder="https://..." dir="ltr"
+                  class="w-full surface-2 border rounded-xl px-3.5 py-2.5 text-sm font-latin focus:outline-none focus:border-sky-500" />
+              </div>
+            </div>
+
+            <button id="epSaveBtn" class="w-full brand-grad text-white font-bold py-3 rounded-2xl shadow-lg">حفظ التعديلات</button>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+
+      modalRoot.querySelector("#epAvatarInput").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const img = await loadImageFromFile(file);
+          newAvatarDataUrl = renderCompressedDataUrl(img, { aspect: "square", maxSide: 320, maxChars: 140000 });
+          modalRoot.querySelector("#epAvatarPreview").src = newAvatarDataUrl;
+        } catch (err) { toast(err.message, "error"); }
+      };
+
+      modalRoot.querySelector("#epSaveBtn").onclick = async () => {
+        const displayName = modalRoot.querySelector("#epName").value.trim();
+        const username = modalRoot.querySelector("#epHandle").value.trim().toLowerCase().replace(/[^a-z0-9_.]/g, "");
+        const bio = modalRoot.querySelector("#epBio").value.trim();
+        const website = modalRoot.querySelector("#epWeb").value.trim();
+
+        if (!displayName) { toast("الاسم مينفعش يكون فاضي", "error"); return; }
+        if (username.length < 3) { toast("اسم المستخدم لازم 3 حروف إنجليزية على الأقل", "error"); return; }
+
+        const taken = [...state.users.values()].some(u => u.uid !== state.currentUser.uid && (u.username || "").toLowerCase() === username);
+        if (taken) { toast("اسم المستخدم ده مستخدم بالفعل، اختار غيره", "error"); return; }
+
+        const btn = modalRoot.querySelector("#epSaveBtn");
+        btn.disabled = true; btn.textContent = "جاري الحفظ...";
+        try {
+          const updateData = { displayName, username, bio, website };
+          if (newAvatarDataUrl) updateData.photoURL = newAvatarDataUrl;
+          await updateDoc(doc(db, "users", state.currentUser.uid), updateData);
+          closeModal();
+          toast("تم تحديث حسابك بنجاح ✅", "success");
+        } catch (err) {
+          toast("خطأ في التحديث: " + err.message, "error");
+          btn.disabled = false; btn.textContent = "حفظ التعديلات";
+        }
+      };
+    }
+
+    // ========= Users List Modal (Likes / Followers / Following / New Chat) =========
+    function openUsersListModal(title, uids, actionMode = "profile") {
+      const items = [...new Set(uids)].map(uid => getUserInfo(uid));
+      modalRoot.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" data-action="backdrop-close">
+          <div class="modal-anim surface border rounded-3xl w-full max-w-sm max-h-[75vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between shrink-0">
+              <h3 class="font-extrabold text-sm">${escapeHtml(title)} (${items.length})</h3>
+              <button data-action="close-modal" class="p-1 rounded-lg hover:bg-zinc-500/10">✕</button>
+            </div>
+            <div class="overflow-y-auto divide-y border-theme">
+              ${items.length === 0 ? `<p class="p-8 text-center text-xs text-muted">القائمة فاضية حالياً.</p>` : items.map(u => `
+                <button data-action="${actionMode === "chat" ? "start-chat" : "open-profile"}" data-uid="${u.uid}"
+                  class="w-full p-3.5 flex items-center gap-3 text-right hover:bg-zinc-500/10 transition">
+                  <img src="${u.photoURL}" class="w-10 h-10 rounded-full object-cover border border-theme shrink-0" />
+                  <div class="min-w-0 flex-1">
+                    <p class="font-bold text-sm truncate flex items-center gap-1">${escapeHtml(u.displayName)} ${u.verified ? verifiedBadgeHtml("w-3.5 h-3.5") : ""}</p>
+                    <p class="text-xs text-muted font-latin truncate" dir="ltr">@${escapeHtml(u.username)}</p>
+                  </div>
+                  ${actionMode === "chat" ? `<span class="text-xs font-bold text-sky-400">مراسلة</span>` : ""}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+      lockBody(true);
+    }
+
+    // ========= Global Event Delegation =========
+    document.addEventListener("click", async (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === "backdrop-close") {
+        if (e.target === target) closeModal();
+        return;
+      }
+      if (action === "close-modal") { closeModal(); return; }
+      if (action === "login") { signInWithGoogle(); return; }
+      if (action === "logout") {
+        await signOut(auth);
+        state.view = "home";
+        render();
+        toast("تم تسجيل الخروج");
+        return;
+      }
+      if (action === "toggle-theme") {
+        const isLight = document.documentElement.classList.contains("light");
+        applyTheme(isLight ? "dark" : "light");
+        return;
+      }
+      if (action === "nav") {
+        state.view = target.dataset.view;
+        if (state.view === "messages" && window.innerWidth < 768) {
+          state.activeOtherUid = null;
+        }
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (action === "open-my-profile") {
+        closeModal();
+        state.profileUid = state.currentUser?.uid || null;
+        state.profileTab = "posts";
+        state.view = "profile";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (action === "open-profile") {
+        closeModal();
+        state.profileUid = target.dataset.uid;
+        state.profileTab = "posts";
+        state.view = "profile";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (action === "open-mention") {
+        const handle = (target.dataset.handle || "").toLowerCase();
+        const found = [...state.users.values()].find(u => (u.username || "").toLowerCase() === handle);
+        if (found) {
+          closeModal();
+          state.profileUid = found.uid;
+          state.profileTab = "posts";
+          state.view = "profile";
+          render();
+        } else {
+          toast("الحساب @" + handle + " غير موجود");
+        }
+        return;
+      }
+      if (action === "profile-tab") {
+        state.profileTab = target.dataset.tab;
+        renderProfile();
+        return;
+      }
+      if (action === "feed-mode") {
+        if (target.dataset.mode === "following" && !requireAuth()) return;
+        state.feedMode = target.dataset.mode;
+        renderHome();
+        return;
+      }
+      if (action === "filter-tag") {
+        closeModal();
+        state.exploreTag = target.dataset.tag || "";
+        state.exploreQuery = "";
+        state.view = "explore";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (action === "open-create") { openCreatePostModal(); return; }
+      if (action === "open-story-create") { openStoryCreateModal(); return; }
+      if (action === "open-story") { openStoryViewer(Number(target.dataset.group), 0); return; }
+      if (action === "open-post") { openPostModal(target.dataset.post); return; }
+      if (action === "open-edit-post") { openEditPostModal(target.dataset.post); return; }
+      if (action === "delete-post") { deletePost(target.dataset.post); return; }
+      if (action === "toggle-like") { toggleLike(target.dataset.post); return; }
+      if (action === "toggle-save") { toggleSave(target.dataset.post); return; }
+      if (action === "toggle-follow") { toggleFollow(target.dataset.uid); return; }
+      if (action === "share-post") { sharePost(target.dataset.post); return; }
+      if (action === "share-profile") { shareProfile(target.dataset.uid); return; }
+      if (action === "open-edit-profile") { openEditProfileModal(); return; }
+      if (action === "show-likes") {
+        const post = state.posts.find(p => p.id === target.dataset.post);
+        if (post) openUsersListModal("الإعجابات", post.likes || []);
+        return;
+      }
+      if (action === "show-followers") {
+        const u = getUserInfo(target.dataset.uid);
+        openUsersListModal("المتابعون", u.followers);
+        return;
+      }
+      if (action === "show-following") {
+        const u = getUserInfo(target.dataset.uid);
+        openUsersListModal("يتابعهم", u.following);
+        return;
+      }
+      if (action === "start-chat") {
+        closeModal();
+        openChatWith(target.dataset.uid);
+        return;
+      }
+      if (action === "open-chat") {
+        openChatWith(target.dataset.uid);
+        return;
+      }
+      if (action === "close-chat-mobile") {
+        state.activeOtherUid = null;
+        renderMessages();
+        return;
+      }
+      if (action === "open-new-chat") {
+        if (!requireAuth()) return;
+        const others = [...state.users.values()].filter(u => u.uid !== state.currentUser.uid).map(u => u.uid);
+        openUsersListModal("اختر شخص للمراسلة", others, "chat");
+        return;
+      }
+      if (action === "mark-all-read") { markAllNotifsRead(); return; }
+      if (action === "open-notif") {
+        const id = target.dataset.id;
+        if (state.currentUser && id) {
+          updateDoc(doc(db, "users", state.currentUser.uid, "notifications", id), { read: true }).catch(() => {});
+        }
+        if (target.dataset.post) openPostModal(target.dataset.post);
+        else if (target.dataset.uid) {
+          state.profileUid = target.dataset.uid;
+          state.view = "profile";
+          render();
+        }
+        return;
+      }
+      if (action === "doubletap-post") {
+        const pid = target.dataset.post;
+        const now = Date.now();
+        if (lastTap.id === pid && (now - lastTap.time) < 320) {
+          lastTap = { id: null, time: 0 };
+          const overlay = target.querySelector(".heart-overlay");
+          if (overlay) {
+            overlay.innerHTML = `<svg class="heart-burst w-24 h-24 text-rose-500 drop-shadow-2xl" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+            setTimeout(() => { overlay.innerHTML = ""; }, 900);
+          }
+          toggleLike(pid, true);
+        } else {
+          lastTap = { id: pid, time: now };
+        }
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // ========= Boot =========
+    applyTheme(localStorage.getItem("mogtama_theme") || "dark");
+    render();
+    startPublicListeners();
+
+    onAuthStateChanged(auth, async (user) => {
+      state.currentUser = user;
+      if (user) {
+        await ensureUserProfile(user).catch(console.error);
+        startPrivateListeners(user.uid);
+        if (modalRoot.querySelector('[data-action="login"]')) closeModal();
+      } else {
+        state.me = null;
+        stopPrivateListeners();
+      }
+      render();
+    });
   </script>
 </body>
 </html>
